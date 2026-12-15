@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cổng Học Tập Tương Tác AI & Chuyển Đổi Số Cơ Sở – Cà Mau 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              300: '#FDBA74',
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+              800: '#9A3412',
+              900: '#7C2D12',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html.font-lg { font-size: 18px; }
+    html.font-xl { font-size: 20px; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #FFF7ED;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Smooth instantaneous transitions without blocking */
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    .subtab-panel {
+      display: none;
+      animation: fadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .subtab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hide scrollbar for horizontal nav pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom step checkbox */
+    .step-item input:checked + label {
+      text-decoration: line-through;
+      color: #64748B;
+    }
+    .step-item:has(input:checked) {
+      background-color: #FFF7ED;
+      border-color: #FDBA74;
+    }
+
+    /* Toast notification */
+    @keyframes toastIn {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-show {
+      display: flex !important;
+      animation: toastIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-200 selection:text-orange-950">
+
+  <!-- TOP STICKY NAVIGATION BAR (NO HEAVY SIDEBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <!-- Top Row: Brand + Controls -->
+      <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-orange-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/20 shrink-0">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-orange-600 leading-tight">
+              ĐH Bình Dương – Phân hiệu Cà Mau • E-Sky 2026
+            </div>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+              AI & Chuyển Đổi Số Cơ Sở Tỉnh Cà Mau
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Font size switcher -->
+          <div class="flex items-center bg-orange-50 border border-orange-200 rounded-xl p-1" title="Chỉnh cỡ chữ dễ đọc">
+            <span class="hidden md:inline text-xs font-semibold text-orange-800 px-2">Cỡ chữ:</span>
+            <button type="button" data-action="font" data-size="normal" class="font-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-orange-600 text-white transition">Chuẩn</button>
+            <button type="button" data-action="font" data-size="lg" class="font-btn px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:bg-orange-100 transition">To</button>
+            <button type="button" data-action="font" data-size="xl" class="font-btn px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:bg-orange-100 transition">Rất to</button>
+          </div>
+
+          <!-- Progress Pill -->
+          <div class="flex items-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 text-white px-3 py-1.5 rounded-xl shadow-sm">
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-semibold opacity-90 leading-none">Tiến độ</div>
+              <div id="globalProgressText" class="text-xs sm:text-sm font-extrabold leading-tight">0%</div>
+            </div>
+            <div class="w-12 sm:w-16 h-2 bg-black/20 rounded-full overflow-hidden">
+              <div id="globalProgressBar" class="h-full bg-white transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Floating Pill Navigation Tabs -->
+      <nav class="py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Điều hướng bài học">
+        <button type="button" data-tab="overview" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-600 text-white shadow-sm">
+          <i data-lucide="home" class="w-4 h-4"></i> Tổng quan
+        </button>
+        <button type="button" data-tab="lesson1" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-50/80 text-slate-700 hover:bg-orange-100 border border-orange-200/70">
+          <span class="px-1.5 py-0.5 rounded bg-orange-200 text-orange-900 text-[10px]">B1</span> VNeID & Dịch vụ công
+        </button>
+        <button type="button" data-tab="lesson2" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-50/80 text-slate-700 hover:bg-orange-100 border border-orange-200/70">
+          <span class="px-1.5 py-0.5 rounded bg-orange-200 text-orange-900 text-[10px]">B2</span> iOffice, ChatGPT, Gemini
+        </button>
+        <button type="button" data-tab="lesson3" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-50/80 text-slate-700 hover:bg-orange-100 border border-orange-200/70">
+          <span class="px-1.5 py-0.5 rounded bg-orange-200 text-orange-900 text-[10px]">B3</span> Canva AI & CapCut
+        </button>
+        <button type="button" data-tab="lesson4" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-50/80 text-slate-700 hover:bg-orange-100 border border-orange-200/70">
+          <span class="px-1.5 py-0.5 rounded bg-orange-200 text-orange-900 text-[10px]">B4</span> An toàn thông tin
+        </button>
+        <button type="button" data-tab="prompts" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-amber-100/90 text-amber-950 hover:bg-amber-200 border border-amber-300">
+          <i data-lucide="sparkles" class="w-4 h-4 text-orange-600"></i> 18 Câu lệnh & Phòng luyện
+        </button>
+        <button type="button" data-tab="quiz" class="main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Trắc nghiệm (10 câu)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 0: TỔNG QUAN & KHUNG CHƯƠNG TRÌNH                               -->
+    <!-- =================================================================== -->
+    <section id="panel-overview" class="tab-panel active space-y-6">
+      <!-- Warm Orange Hero Banner with Custom Crisp SVG Illustration -->
+      <div class="rounded-3xl bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 text-white p-6 sm:p-8 shadow-xl shadow-orange-600/15 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-xs font-bold">
+              <i data-lucide="award" class="w-4 h-4"></i> Tài liệu bồi dưỡng thực hành • 01 ngày – 08 tiết
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+              GIÁO TRÌNH HƯỚNG DẪN THỰC HÀNH ỨNG DỤNG AI VÀ CHUYỂN ĐỔI SỐ CƠ SỞ
+            </h2>
+            <p class="text-orange-50 text-sm sm:text-base leading-relaxed">
+              Dành cho <strong>cán bộ cấp xã/phường</strong> và thành viên <strong>Tổ Công nghệ số cộng đồng tỉnh Cà Mau (Năm 2026)</strong>. Phương châm <em>“Cầm tay chỉ việc – Đi từng ngõ, gõ từng nhà, hướng dẫn từng người dân”</em>.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" data-tab="lesson1" class="px-5 py-3 rounded-2xl bg-white text-orange-700 hover:bg-orange-50 font-extrabold text-sm shadow-md transition flex items-center gap-2">
+                Bắt đầu học Bài 1 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-tab="lesson2" class="px-5 py-3 rounded-2xl bg-orange-900/35 hover:bg-orange-900/50 border border-white/30 text-white font-bold text-sm transition flex items-center gap-2">
+                <i data-lucide="bot" class="w-4 h-4"></i> Học ChatGPT, Gemini & Canva AI
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom Vector SVG Illustration: Community Digital Transformation -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-4 shadow-inner">
+              <svg viewBox="0 0 420 260" class="w-full h-auto rounded-2xl bg-orange-50" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFF7ED"/>
+                    <stop offset="100%" stop-color="#FFEDD5"/>
+                  </linearGradient>
+                  <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#EA580C"/>
+                    <stop offset="100%" stop-color="#F59E0B"/>
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="260" rx="16" fill="url(#bgGrad)"/>
+                <!-- Decorative circles -->
+                <circle cx="360" cy="45" r="45" fill="#FED7AA" opacity="0.6"/>
+                <circle cx="50" cy="220" r="55" fill="#FDBA74" opacity="0.4"/>
+                <!-- Central Smartphone VNeID -->
+                <rect x="145" y="24" width="130" height="212" rx="20" fill="#1E293B"/>
+                <rect x="153" y="34" width="114" height="192" rx="14" fill="#FFFFFF"/>
+                <rect x="153" y="34" width="114" height="44" rx="12" fill="url(#cardGrad)"/>
+                <circle cx="175" cy="56" r="11" fill="#FEF3C7"/>
+                <text x="170" y="60" font-size="10" font-weight="bold" fill="#9A3412">VN</text>
+                <rect x="193" y="48" width="60" height="6" rx="3" fill="#FFFFFF"/>
+                <rect x="193" y="59" width="44" height="5" rx="2.5" fill="#FDE68A"/>
+                <!-- VNeID Cards inside phone -->
+                <rect x="163" y="88" width="94" height="32" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+                <circle cx="178" cy="104" r="7" fill="#EA580C"/>
+                <rect x="191" y="99" width="54" height="4" rx="2" fill="#1E293B"/>
+                <rect x="191" y="107" width="38" height="4" rx="2" fill="#16A34A"/>
+
+                <rect x="163" y="128" width="94" height="32" rx="8" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.5"/>
+                <circle cx="178" cy="144" r="7" fill="#F59E0B"/>
+                <rect x="191" y="139" width="50" height="4" rx="2" fill="#1E293B"/>
+                <rect x="191" y="147" width="42" height="4" rx="2" fill="#0284C7"/>
+
+                <rect x="163" y="170" width="94" height="42" rx="8" fill="#EA580C"/>
+                <text x="177" y="195" font-size="11" font-weight="bold" fill="#FFFFFF">AI &amp; DVC SỐ</text>
+
+                <!-- Floating Badge Left: AI Assistant -->
+                <rect x="22" y="55" width="106" height="66" rx="14" fill="#FFFFFF" stroke="#FB923C" stroke-width="2"/>
+                <circle cx="46" cy="82" r="13" fill="#FFEDD5"/>
+                <text x="39" y="86" font-size="11" font-weight="bold" fill="#EA580C">AI</text>
+                <rect x="66" y="73" width="50" height="6" rx="3" fill="#1E293B"/>
+                <rect x="66" y="84" width="40" height="5" rx="2.5" fill="#F97316"/>
+                <rect x="34" y="103" width="80" height="6" rx="3" fill="#CBD5E1"/>
+
+                <!-- Floating Badge Right: QR & Security -->
+                <rect x="292" y="125" width="106" height="72" rx="14" fill="#FFFFFF" stroke="#FB923C" stroke-width="2"/>
+                <rect x="306" y="139" width="26" height="26" rx="4" fill="#1E293B"/>
+                <rect x="311" y="144" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="321" y="154" width="6" height="6" fill="#FFFFFF"/>
+                <rect x="340" y="141" width="46" height="6" rx="3" fill="#EA580C"/>
+                <rect x="340" y="152" width="38" height="5" rx="2.5" fill="#64748B"/>
+                <rect x="306" y="174" width="80" height="10" rx="5" fill="#DCFCE7"/>
+                <text x="316" y="182" font-size="7.5" font-weight="bold" fill="#15803D">3 KHÔNG - 2 PHẢI</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lời nói đầu & Nguyên tắc bảo mật -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5 text-orange-700 font-extrabold text-lg">
+            <span class="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+            Lời nói đầu & Mục tiêu đào tạo
+          </div>
+          <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+            Tài liệu hướng đến phương châm <strong>cầm tay chỉ việc</strong>: học viên tự thao tác, biết kiểm tra kết quả và có khả năng hướng dẫn lại người dân. Nội dung mở rộng từ giáo trình E-Sky năm 2026, giữ nguyên bốn bài và thời lượng tám tiết.
+          </p>
+          <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 text-xs sm:text-sm text-orange-950">
+            <strong>Lưu ý về số liệu mẫu:</strong> Các tình huống, số liệu minh họa trong giáo trình do người biên soạn xây dựng để luyện tập, không phải số liệu thực tế hoặc chỉ tiêu được giao.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border-2 border-red-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2.5 text-red-700 font-extrabold text-lg">
+            <span class="w-9 h-9 rounded-xl bg-red-100 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></span>
+            Lưu ý an toàn & Bảo mật bắt buộc
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="alert-circle" class="w-5 h-5 text-orange-600 shrink-0 mt-0.5"></i>
+              <span>Tên nút, giao diện, điều kiện sử dụng và quy trình hành chính có thể thay đổi; giảng viên cần đối chiếu hệ thống chính thức trước buổi học.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="ban" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+              <span><strong>KHÔNG</strong> sử dụng dữ liệu thật của người dân, hồ sơ nội bộ hoặc tài khoản công vụ để thử nghiệm AI công cộng.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="ban" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+              <span><strong>KHÔNG</strong> thực hiện giao dịch, ký số hay nộp hồ sơ thật chỉ để luyện tập.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Khung chương trình & Mục lục -->
+      <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-orange-600"></i> Khung chương trình và Mục lục (08 tiết)
+          </h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-800">Nhấn nút “Vào học” để mở từng bài</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-orange-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-orange-600 text-white">
+                <th class="py-3 px-4 font-bold w-24">Tiết</th>
+                <th class="py-3 px-4 font-bold">Nội dung bài học</th>
+                <th class="py-3 px-4 font-bold">Sản phẩm đầu ra</th>
+                <th class="py-3 px-4 font-bold text-center w-28">Hành động</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-orange-100">
+              <tr class="hover:bg-orange-50/70 transition">
+                <td class="py-3.5 px-4 font-extrabold text-orange-700">1–2</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Bài 1. VNeID và dịch vụ công</td>
+                <td class="py-3.5 px-4 text-slate-600">Phiếu hướng dẫn, quy trình mô phỏng</td>
+                <td class="py-3.5 px-4 text-center">
+                  <button type="button" data-tab="lesson1" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">Vào học</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-orange-50/70 transition bg-orange-50/30">
+                <td class="py-3.5 px-4 font-extrabold text-orange-700">3–4</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Bài 2. iOffice, ChatGPT, Gemini, NotebookLM</td>
+                <td class="py-3.5 px-4 text-slate-600">Dự thảo báo cáo và bảng nhiệm vụ có nguồn</td>
+                <td class="py-3.5 px-4 text-center">
+                  <button type="button" data-tab="lesson2" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">Vào học</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-orange-50/70 transition">
+                <td class="py-3.5 px-4 font-extrabold text-orange-700">5–7</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Bài 3. Canva AI và CapCut</td>
+                <td class="py-3.5 px-4 text-slate-600">Poster A4, ảnh vuông, video 45 giây</td>
+                <td class="py-3.5 px-4 text-center">
+                  <button type="button" data-tab="lesson3" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">Vào học</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-orange-50/70 transition bg-orange-50/30">
+                <td class="py-3.5 px-4 font-extrabold text-orange-700">8</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Bài 4. An toàn thông tin</td>
+                <td class="py-3.5 px-4 text-slate-600">Xử lý tình huống và bài tổng hợp</td>
+                <td class="py-3.5 px-4 text-center">
+                  <button type="button" data-tab="lesson4" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition">Vào học</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-amber-50 transition">
+                <td class="py-3.5 px-4 font-extrabold text-amber-700">Tự học</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Phụ lục 18 câu lệnh và bài kiểm tra</td>
+                <td class="py-3.5 px-4 text-slate-600">Bộ sản phẩm cá nhân</td>
+                <td class="py-3.5 px-4 text-center">
+                  <button type="button" data-tab="prompts" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition">Mở ngay</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Checklist chuẩn bị & Tự đánh giá nhanh -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-5 h-5 text-orange-600"></i> Chuẩn bị trước buổi học
+          </h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="step-item p-3.5 rounded-2xl border border-slate-200 flex items-start gap-3 transition">
+              <input type="checkbox" id="chk_prep1" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="chk_prep1" class="cursor-pointer"><strong>Thiết bị:</strong> Điện thoại có kết nối mạng ổn định, máy tính xách tay (nếu có).</label>
+            </div>
+            <div class="step-item p-3.5 rounded-2xl border border-slate-200 flex items-start gap-3 transition">
+              <input type="checkbox" id="chk_prep2" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="chk_prep2" class="cursor-pointer"><strong>Tài khoản:</strong> Tài khoản cá nhân (VNeID, Google/Gmail) được phép sử dụng thực hành.</label>
+            </div>
+            <div class="step-item p-3.5 rounded-2xl border border-slate-200 flex items-start gap-3 transition">
+              <input type="checkbox" id="chk_prep3" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="chk_prep3" class="cursor-pointer"><strong>Dữ liệu sạch:</strong> Tài liệu công khai hoặc số liệu giả lập, thư mục lưu sản phẩm.</label>
+            </div>
+            <div class="step-item p-3.5 rounded-2xl border border-slate-200 flex items-start gap-3 transition">
+              <input type="checkbox" id="chk_prep4" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="chk_prep4" class="cursor-pointer"><strong>Ghép cặp hỗ trợ:</strong> 01 học viên thao tác tốt ghép với 01 học viên cần hỗ trợ; đổi vai sau mỗi nhiệm vụ.</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phụ lục bổ sung: Phiếu tự đánh giá -->
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="award" class="w-5 h-5 text-amber-600"></i> Phiếu tự đánh giá 6 năng lực
+            </h3>
+            <button type="button" data-action="reset-progress" class="text-xs font-semibold text-slate-500 hover:text-orange-600 underline">Đặt lại</button>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="py-2.5 px-3">Năng lực thực hành</th>
+                  <th class="py-2.5 px-2 text-center w-20">Chưa làm</th>
+                  <th class="py-2.5 px-2 text-center w-20">Có hỗ trợ</th>
+                  <th class="py-2.5 px-2 text-center w-20">Tự làm</th>
+                </tr>
+              </thead>
+              <tbody id="rubricBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: BÀI 1 - ĐỊNH DANH ĐIỆN TỬ VNeID VÀ DỊCH VỤ CÔNG              -->
+    <!-- =================================================================== -->
+    <section id="panel-lesson1" class="tab-panel space-y-6">
+      <!-- Lesson Title Card -->
+      <div class="bg-white rounded-3xl p-6 border-l-8 border-orange-600 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase">Bài 1 • Tiết 1–2 (90 phút)</span>
+          <span class="text-xs font-semibold text-slate-500">Sản phẩm: Phiếu hướng dẫn & Quy trình mô phỏng</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">ĐỊNH DANH ĐIỆN TỬ VNeID VÀ DỊCH VỤ CÔNG</h2>
+        <p class="text-sm sm:text-base text-slate-700 bg-orange-50/70 p-3.5 rounded-2xl border border-orange-200">
+          <strong>Mục tiêu:</strong> Phân biệt định danh điện tử và giấy tờ số; hướng dẫn người dân tự tra cứu, nộp và theo dõi hồ sơ; nhận biết điểm cần xác minh.
+        </p>
+      </div>
+
+      <!-- 1.1 Kiến thức nền & Interactive Simulator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-orange-700 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-orange-100 flex items-center justify-center text-sm">1.1</span>
+            Kiến thức nền cốt lõi
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Định danh điện tử giúp xác định danh tính trong môi trường số. <strong>VNeID</strong> là ứng dụng định danh điện tử; tài khoản <strong>mức độ 2</strong> có thể hỗ trợ khai thác những tiện ích được cấp và dữ liệu đã tích hợp.
+          </p>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-sm text-amber-950 space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Lưu ý sư phạm khi hướng dẫn người dân:</div>
+            <p>• Không đồng nhất việc <em>cài ứng dụng</em> với việc <em>tài khoản đã được kích hoạt mức độ 2</em>.</p>
+            <p>• Khi hướng dẫn, giải thích từng thao tác bằng từ ngữ đơn giản, <strong>để chính chủ tự nhập mật khẩu, mã bảo mật (Passcode) và xác nhận</strong>.</p>
+          </div>
+
+          <!-- 1.6 Hai nhóm thủ tục liên thông -->
+          <div class="pt-2 space-y-2">
+            <h4 class="font-extrabold text-slate-900 text-base">1.6. Hai nhóm thủ tục liên thông trọng tâm</h4>
+            <div class="overflow-x-auto rounded-2xl border border-orange-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-orange-600 text-white">
+                    <th class="py-2.5 px-3 w-24">Nhóm</th>
+                    <th class="py-2.5 px-3">Nội dung liên thông</th>
+                    <th class="py-2.5 px-3">Điểm cần kiểm tra</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-orange-100">
+                  <tr>
+                    <td class="py-2.5 px-3 font-extrabold text-orange-700">Khai sinh</td>
+                    <td class="py-2.5 px-3">Khai sinh – đăng ký thường trú – cấp thẻ BHYT trẻ dưới 6 tuổi</td>
+                    <td class="py-2.5 px-3 text-slate-600">Điều kiện, biểu mẫu, cơ quan, dữ liệu đã có</td>
+                  </tr>
+                  <tr class="bg-orange-50/40">
+                    <td class="py-2.5 px-3 font-extrabold text-orange-700">Khai tử</td>
+                    <td class="py-2.5 px-3">Khai tử – xóa đăng ký thường trú – giải quyết trợ cấp mai táng/tử tuất</td>
+                    <td class="py-2.5 px-3 text-slate-600">Đối tượng hưởng, điều kiện từng chế độ và hồ sơ thực tế</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Step DVC & VNeID Simulator -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-6 border-2 border-orange-300 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="smartphone" class="w-5 h-5 text-orange-600"></i> Mô phỏng tương tác: 5 Bước Nộp DVC
+            </h3>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Bấm từng bước để xem màn hình</span>
+          </div>
+
+          <!-- Step Selector Pills -->
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" data-action="dvc-sim" data-step="1" class="dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition">Bước 1</button>
+            <button type="button" data-action="dvc-sim" data-step="2" class="dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-50 text-slate-700 border border-orange-200 hover:bg-orange-100 transition">Bước 2</button>
+            <button type="button" data-action="dvc-sim" data-step="3" class="dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-50 text-slate-700 border border-orange-200 hover:bg-orange-100 transition">Bước 3</button>
+            <button type="button" data-action="dvc-sim" data-step="4" class="dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-50 text-slate-700 border border-orange-200 hover:bg-orange-100 transition">Bước 4</button>
+            <button type="button" data-action="dvc-sim" data-step="5" class="dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-50 text-slate-700 border border-orange-200 hover:bg-orange-100 transition">Bước 5</button>
+          </div>
+
+          <!-- Simulated Screen Display -->
+          <div id="dvcSimScreen" class="rounded-2xl border-2 border-slate-800 bg-slate-50 overflow-hidden shadow-inner">
+            <div class="bg-slate-800 text-white px-3.5 py-2 text-xs flex items-center justify-between">
+              <span class="font-mono text-emerald-400 flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> https://dichvucong.gov.vn</span>
+              <span class="text-[10px] bg-orange-600 px-2 py-0.5 rounded font-bold">Màn hình mô phỏng</span>
+            </div>
+            <div id="dvcSimBody" class="p-4 space-y-3 text-sm">
+              <!-- Default Step 1 Content -->
+              <div class="font-extrabold text-orange-700 text-base">Bước 1: Truy cập cổng chính thức & Đăng nhập VNeID</div>
+              <p class="text-slate-700 text-xs sm:text-sm">Tự gõ địa chỉ <strong>dichvucong.gov.vn</strong> trên trình duyệt (không bấm link quảng cáo lạ). Chọn đăng nhập bằng <strong>Tài khoản Định danh điện tử (VNeID)</strong>.</p>
+              <div class="p-3 rounded-xl bg-white border border-orange-200 flex items-center justify-between">
+                <div class="text-xs">
+                  <div class="font-bold text-slate-900">Chính chủ tự xác thực</div>
+                  <div class="text-slate-500">Quét mã QR bằng app VNeID hoặc nhập Passcode trên điện thoại.</div>
+                </div>
+                <span class="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold">VNeID Mức 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Guides 1.2, 1.3, 1.4, 1.5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 1.2 -->
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-orange-700">1.2. Kiểm tra & xuất trình giấy tờ tích hợp</h3>
+          <p class="text-xs font-semibold text-slate-500">Mục tiêu: Tìm đúng giấy tờ (CCCD, GPLX, BHYT) và nhận biết trạng thái dữ liệu.</p>
+          <div class="space-y-2 text-sm">
+            <div class="step-item p-3 rounded-xl border border-slate-200 flex items-start gap-2.5">
+              <input type="checkbox" id="b1_2_1" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="b1_2_1" class="cursor-pointer"><strong>Bước 1:</strong> Mở ứng dụng VNeID cài từ kho chính thức (CH Play / App Store); người dân tự đăng nhập.</label>
+            </div>
+            <div class="step-item p-3 rounded-xl border border-slate-200 flex items-start gap-2.5">
+              <input type="checkbox" id="b1_2_2" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="b1_2_2" class="cursor-pointer"><strong>Bước 2:</strong> Bấm vào mục <em>Ví giấy tờ</em> ở thanh dưới cùng, kiểm tra huy hiệu vàng <em>Định danh mức độ 2</em>.</label>
+            </div>
+            <div class="step-item p-3 rounded-xl border border-slate-200 flex items-start gap-2.5">
+              <input type="checkbox" id="b1_2_3" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="b1_2_3" class="cursor-pointer"><strong>Bước 3:</strong> Chính chủ tự nhập 6 số Passcode xác thực theo yêu cầu trên màn hình.</label>
+            </div>
+            <div class="step-item p-3 rounded-xl border border-slate-200 flex items-start gap-2.5">
+              <input type="checkbox" id="b1_2_4" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+              <label for="b1_2_4" class="cursor-pointer"><strong>Bước 4:</strong> Chọn giấy tờ cần xem, đối chiếu họ tên và trạng thái <em>“Đã xác thực”</em>; chỉ xuất trình khi có yêu cầu hợp lệ.</label>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-orange-50 border border-orange-200 text-xs text-slate-700 space-y-1">
+            <p><strong class="text-orange-800">Ví dụ:</strong> Xem giấy phép lái xe → Mở Ví giấy tờ, chọn GPLX. <strong>Không chụp lại giấy tờ gửi vào nhóm Zalo.</strong></p>
+            <p><strong class="text-red-700">Lỗi & Xử lý:</strong> Nếu dữ liệu sai lệch hoặc chưa lên, không dùng app ngoài để sửa; liên hệ đầu mối chính thức.</p>
+          </div>
+        </div>
+
+        <!-- 1.3 & 1.4 -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+            <h3 class="text-lg font-extrabold text-orange-700">1.3. Sổ sức khỏe điện tử</h3>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700">
+              <li>Mở VNeID, tìm <strong>Hồ sơ sức khỏe</strong> hoặc <strong>Sổ sức khỏe điện tử</strong>.</li>
+              <li>Chính chủ xác thực Passcode nếu ứng dụng yêu cầu.</li>
+              <li>Xem thông tin thẻ BHYT và lịch sử khám chữa bệnh đã đồng bộ.</li>
+              <li>Khi đi khám, hỏi cơ sở y tế về hình thức xuất trình được chấp nhận; mang kèm giấy tờ phù hợp nếu hệ thống chưa đồng bộ.</li>
+            </ol>
+            <p class="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-600">
+              <strong>Lưu ý:</strong> Không suy đoán bệnh từ dữ liệu thiếu; không mở hồ sơ sức khỏe cá nhân của học viên trước lớp.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+            <h3 class="text-lg font-extrabold text-orange-700">1.4. Chữ ký số cá nhân</h3>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700">
+              <li>Tìm tiện ích <strong>Chứng thư chữ ký số</strong> trên VNeID nếu tài khoản hỗ trợ.</li>
+              <li>Đọc kỹ điều kiện, phạm vi sử dụng, thời hạn và gói chi phí của nhà cung cấp.</li>
+              <li>Chính chủ xác thực và đăng ký theo hướng dẫn chính thức nếu có nhu cầu.</li>
+              <li>Kiểm tra trạng thái chứng thư; <strong>chỉ bấm ký tài liệu đã đọc kỹ nội dung</strong>.</li>
+            </ol>
+            <p class="text-xs bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-amber-900">
+              <strong>Phân biệt:</strong> Chữ ký số cá nhân không thay thế chữ ký số công vụ khi ký với tư cách cơ quan. Không ký thử trên hồ sơ thật.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 Quy trình 5 bước chi tiết & Bài tập Bài 1 -->
+      <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-orange-700">1.5. Quy trình 5 bước nộp hồ sơ trực tuyến chi tiết</h3>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
+            <div class="font-extrabold text-orange-700">Bước 1: Truy cập</div>
+            <p class="text-slate-700">Tự gõ <code>dichvucong.gov.vn</code>; đăng nhập VNeID chính chủ.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
+            <div class="font-extrabold text-orange-700">Bước 2: Tìm thủ tục</div>
+            <p class="text-slate-700">Đọc cơ quan thẩm quyền, thành phần hồ sơ, thời hạn, lệ phí.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
+            <div class="font-extrabold text-orange-700">Bước 3: Điền & Đính kèm</div>
+            <p class="text-slate-700">Kiểm tra dữ liệu điền sẵn; chụp ảnh giấy tờ rõ nét đính kèm.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
+            <div class="font-extrabold text-orange-700">Bước 4: Ký & Gửi</div>
+            <p class="text-slate-700">Đọc lại toàn bộ, ký số nếu yêu cầu, gửi khi chính chủ đồng ý; lưu mã hồ sơ.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 space-y-1">
+            <div class="font-extrabold text-orange-700">Bước 5: Theo dõi</div>
+            <p class="text-slate-700">Tra cứu trạng thái, bổ sung nếu thiếu; chỉ thanh toán qua luồng chính thức.</p>
+          </div>
+        </div>
+
+        <h4 class="font-extrabold text-slate-900 pt-2">Bài tập thực hành và hướng dẫn giải – Bài 1</h4>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                <th class="py-2.5 px-4 w-2/5">Bài tập / yêu cầu</th>
+                <th class="py-2.5 px-4">Hướng dẫn giải và sản phẩm cần đạt</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="py-2.5 px-4 font-bold">1. Giải thích VNeID cho người 55 tuổi</td><td class="py-2.5 px-4">Nói bằng ba câu ngắn: dùng để xác thực danh tính, xem tiện ích đã tích hợp, không chia sẻ mã bảo mật.</td></tr>
+              <tr class="bg-slate-50"><td class="py-2.5 px-4 font-bold">2. Kiểm tra ví giấy tờ</td><td class="py-2.5 px-4">Thao tác trên thiết bị của chính mình hoặc màn hình minh họa; ghi tên tiện ích, không ghi số giấy tờ.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">3. Tìm thủ tục khai sinh</td><td class="py-2.5 px-4">Tra cứu cổng chính thức; lập phiếu ghi tên thủ tục, cơ quan, giấy tờ cần chuẩn bị (dừng trước khi gửi).</td></tr>
+              <tr class="bg-slate-50"><td class="py-2.5 px-4 font-bold">4. Giả lập hồ sơ yêu cầu bổ sung</td><td class="py-2.5 px-4">Đọc lý do, xác định tài liệu cần bổ sung, hỏi đầu mối nếu chưa rõ.</td></tr>
+              <tr><td class="py-2.5 px-4 font-bold">5. Đóng vai hướng dẫn người lớn tuổi</td><td class="py-2.5 px-4">Người hướng dẫn đọc từng bước, người học tự thao tác, nhắc lại cách theo dõi hồ sơ.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: BÀI 2 - iOFFICE & BỘ CÔNG CỤ AI (CHATGPT, GEMINI, NOTEBOOKLM)-->
+    <!-- =================================================================== -->
+    <section id="panel-lesson2" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-l-8 border-orange-600 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase">Bài 2 • Tiết 3–4 (90 phút)</span>
+          <span class="text-xs font-semibold text-slate-500">Sản phẩm: Dự thảo báo cáo & Bảng nhiệm vụ có nguồn</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">iOFFICE VÀ BỘ CÔNG CỤ AI HÀNH CHÍNH</h2>
+        <p class="text-sm sm:text-base text-slate-700 bg-orange-50/70 p-3.5 rounded-2xl border border-orange-200">
+          <strong>Mục tiêu:</strong> Nắm quy trình văn bản điện tử, hiểu rõ công dụng từng công cụ AI, kỹ thuật đặt câu hỏi chuẩn và kiểm tra kết quả trước khi sử dụng.
+        </p>
+      </div>
+
+      <!-- SMOOTH SUB-TABS FOR LESSON 2 TOOLS -->
+      <div class="bg-white p-2 rounded-2xl border border-orange-200 shadow-sm flex flex-wrap gap-1.5" role="tablist">
+        <button type="button" data-subtab-group="b2" data-subtab="b2-chatgpt" class="subtab-btn-b2 flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-600 text-white shadow-sm flex items-center justify-center gap-2">
+          <i data-lucide="message-square-text" class="w-4 h-4"></i> ChatGPT (Công dụng & Ví dụ)
+        </button>
+        <button type="button" data-subtab-group="b2" data-subtab="b2-gemini" class="subtab-btn-b2 flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-50 text-slate-700 hover:bg-orange-100 flex items-center justify-center gap-2">
+          <i data-lucide="scan-text" class="w-4 h-4 text-orange-600"></i> Google Gemini (Công dụng & Ví dụ)
+        </button>
+        <button type="button" data-subtab-group="b2" data-subtab="b2-notebooklm" class="subtab-btn-b2 flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-50 text-slate-700 hover:bg-orange-100 flex items-center justify-center gap-2">
+          <i data-lucide="book-marked" class="w-4 h-4 text-orange-600"></i> NotebookLM (Tra cứu nguồn)
+        </button>
+        <button type="button" data-subtab-group="b2" data-subtab="b2-ioffice" class="subtab-btn-b2 flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-50 text-slate-700 hover:bg-orange-100 flex items-center justify-center gap-2">
+          <i data-lucide="file-check-2" class="w-4 h-4 text-orange-600"></i> iOffice & Kiểm tra số liệu
+        </button>
+      </div>
+
+      <!-- SUBTAB 2.1: CHATGPT DETAILED PANEL -->
+      <div id="subpanel-b2-chatgpt" class="subtab-panel subpanel-b2 active space-y-6">
+        <!-- Header + Công dụng -->
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-lg shadow">GPT</div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900">ChatGPT – Trợ lý Soạn thảo & Chuẩn hóa Văn bản</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Trang chủ chính thức: <strong class="text-emerald-700">https://chatgpt.com</strong></p>
+              </div>
+            </div>
+            <a href="https://chatgpt.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              Mở ChatGPT <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Công dụng dùng để làm gì -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+              <div class="font-extrabold text-emerald-900 text-sm uppercase flex items-center gap-1.5">
+                <i data-lucide="wrench" class="w-4 h-4"></i> ChatGPT dùng để làm gì ở cấp xã/ấp?
+              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>• <strong>Soạn bản nháp văn bản:</strong> Báo cáo tuần/tháng, tờ trình, giấy mời họp, thông báo gửi nhóm Zalo khu dân cư.</li>
+                <li>• <strong>Tóm tắt & đơn giản hóa:</strong> Rút gọn công văn dài thành 3 ý chính; dịch quy trình hành chính khô khan thành ngôn ngữ bình dân cho người cao tuổi.</li>
+                <li>• <strong>Tổng hợp bảng biểu:</strong> Gom tin nhắn báo cáo rời rạc từ nhiều ấp thành bảng thống kê chuẩn xác.</li>
+                <li>• <strong>Viết kịch bản truyền thông:</strong> Bài phát thanh loa xã, kịch bản tiểu phẩm phòng chống lừa đảo.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
+              <div class="font-extrabold text-orange-900 text-sm uppercase flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Kỹ thuật đặt câu hỏi (Prompting) cho ChatGPT
+              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>1. Gán vai trò rõ:</strong> <em>“Bạn là Tổ trưởng Tổ Công nghệ số ấp...”</em></li>
+                <li><strong>2. Nêu rõ đầu ra & độ dài:</strong> <em>“Viết thông báo tối đa 100 chữ, trình bày gạch đầu dòng...”</em></li>
+                <li><strong>3. Cấp dữ liệu sạch:</strong> Chỉ đưa số liệu tổng hợp, thời gian, địa điểm đã xác minh.</li>
+                <li><strong>4. Khóa chống bịa đặt:</strong> Luôn thêm câu: <em>“Không tự thêm số liệu, căn cứ hoặc tên người; thiếu thì ghi [CẦN BỔ SUNG].”</em></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5 Bước thao tác -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="font-extrabold text-slate-900 text-sm mb-2">Quy trình 5 bước thao tác chuẩn trên ChatGPT:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B1:</strong> Vào <code>chatgpt.com</code>, đăng nhập bằng Gmail cá nhân.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B2:</strong> Bấm dấu <code>+</code> tạo cuộc trò chuyện mới cho từng việc.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B3:</strong> Dán câu lệnh hoặc đính kèm tệp công khai (nút <code>+</code>).</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B4:</strong> Đọc kỹ, yêu cầu sửa lại nếu chưa ưng, chép sang Word.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B5:</strong> Kiểm tra thể thức, không lưu hồ sơ mật trong lịch sử chat.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VÍ DỤ THỰC TẾ CỦA CHATGPT -->
+        <div class="space-y-4">
+          <h4 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-orange-600"></i> 3 Ví dụ đặt câu hỏi thực tế cho ChatGPT (Input → Câu lệnh → Kết quả mẫu)
+          </h4>
+
+          <!-- Example GPT 1 -->
+          <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">Ví dụ 1 • Tuyên truyền cơ sở</span>
+              <button type="button" data-action="copy-target" data-target="gpt-ex-1" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+              </button>
+            </div>
+            <h5 class="font-bold text-slate-900 text-base">Soạn tin nhắn mời bà con học phòng chống lừa đảo (dưới 100 chữ)</h5>
+            <div class="p-3.5 rounded-2xl bg-orange-50/80 border-l-4 border-orange-600 text-xs sm:text-sm text-slate-800 font-medium" id="gpt-ex-1">Bạn là cán bộ hỗ trợ chuyển đổi số. Soạn thông báo mời người dân đến Nhà văn hóa ấp lúc 19 giờ ngày 20/12/2026 để học phòng chống lừa đảo. Tối đa 100 chữ. Không thêm tên người phụ trách hoặc số điện thoại.</div>
+            <div>
+              <button type="button" data-action="toggle-box" data-target="gpt-out-1" class="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Xem kết quả mẫu ChatGPT trả lời chuẩn
+              </button>
+              <div id="gpt-out-1" class="hidden mt-2 p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm text-slate-700 space-y-1">
+                <p class="font-bold text-emerald-900">📢 THÔNG BÁO MỜI THAM DỰ BUỔI HƯỚNG DẪN PHÒNG CHỐNG LỪA ĐẢO</p>
+                <p>Kính mời bà con nhân dân đến tham dự buổi hướng dẫn nhận diện và phòng chống lừa đảo trên không gian mạng.</p>
+                <p>• <strong>Thời gian:</strong> 19 giờ 00, ngày 20/12/2026.</p>
+                <p>• <strong>Địa điểm:</strong> Nhà văn hóa ấp.</p>
+                <p>Kính mong bà con sắp xếp thời gian đến dự đầy đủ để bảo vệ an toàn tài khoản và thông tin cá nhân!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example GPT 2 -->
+          <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">Ví dụ 2 • Báo cáo tổng hợp</span>
+              <button type="button" data-action="copy-target" data-target="gpt-ex-2" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+              </button>
+            </div>
+            <h5 class="font-bold text-slate-900 text-base">Soạn báo cáo tuần từ số liệu thô (có khóa chống suy diễn)</h5>
+            <div class="p-3.5 rounded-2xl bg-orange-50/80 border-l-4 border-orange-600 text-xs sm:text-sm text-slate-800 font-medium" id="gpt-ex-2">Soạn báo cáo tuần của Tổ công nghệ số ấp A (giả định), đã tuyên truyền 30 hộ, hỗ trợ 12 lượt người, tiếp nhận 5 yêu cầu hướng dẫn hồ sơ; khó khăn là mạng yếu. Tách thành 4 mục: Kết quả, Khó khăn, Đề xuất, Nhiệm vụ tuần tới. Không suy ra 5 hồ sơ đã nộp thành công.</div>
+            <div>
+              <button type="button" data-action="toggle-box" data-target="gpt-out-2" class="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Xem kết quả mẫu ChatGPT trả lời chuẩn
+              </button>
+              <div id="gpt-out-2" class="hidden mt-2 p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm text-slate-700 space-y-1">
+                <p><strong>1. Kết quả thực hiện:</strong> Tuyên truyền trực tiếp tại 30 hộ dân; hỗ trợ 12 lượt người cài đặt/sử dụng tiện ích số; tiếp nhận 05 yêu cầu hướng dẫn thủ tục hồ sơ (đang theo dõi tiến độ xử lý).</p>
+                <p><strong>2. Khó khăn:</strong> Tín hiệu kết nối mạng di động/Wi-Fi tại một số tuyến còn yếu, ảnh hưởng tốc độ thao tác.</p>
+                <p><strong>3. Đề xuất & Nhiệm vụ tuần tới:</strong> Đề xuất hỗ trợ điểm phát Wi-Fi ổn định khi tổ chức tập trung; tiếp tục theo dõi 05 yêu cầu đã tiếp nhận và mở rộng tuyên truyền sang các tuyến còn lại.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example GPT 3 -->
+          <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold">Ví dụ 3 • Giải thích cho người lớn tuổi</span>
+              <button type="button" data-action="copy-target" data-target="gpt-ex-3" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+              </button>
+            </div>
+            <h5 class="font-bold text-slate-900 text-base">Chuyển thuật ngữ VNeID sang 3 câu nói bình dân cho người 55 tuổi</h5>
+            <div class="p-3.5 rounded-2xl bg-orange-50/80 border-l-4 border-orange-600 text-xs sm:text-sm text-slate-800 font-medium" id="gpt-ex-3">Đóng vai thành viên Tổ Công nghệ số cộng đồng tại Cà Mau. Hãy giải thích ứng dụng VNeID cho một bác nông dân 55 tuổi hiểu ngay bằng đúng 3 câu ngắn gọn, gần gũi, nhấn mạnh việc giữ bí mật mã bảo mật (Passcode). Không dùng từ ngữ kỹ thuật khó hiểu.</div>
+            <div>
+              <button type="button" data-action="toggle-box" data-target="gpt-out-3" class="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Xem kết quả mẫu ChatGPT trả lời chuẩn
+              </button>
+              <div id="gpt-out-3" class="hidden mt-2 p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs sm:text-sm text-slate-700">
+                “Dạ bác ơi, VNeID giống như cái ví giấy tờ điện tử trên điện thoại giúp xác minh đúng là bác khi đi làm thủ tục hành chính. Khi tài khoản lên mức 2, bác có thể mở xem thẻ Căn cước, Bảo hiểm y tế hay Giấy phép lái xe ngay trên máy rất tiện lợi. Bác nhớ giữ kín mật khẩu và 6 số mã bảo mật của riêng mình, tuyệt đối không đọc cho người lạ để tránh bị kẻ gian lợi dụng nha bác!”
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2.2: GOOGLE GEMINI DETAILED PANEL -->
+      <div id="subpanel-b2-gemini" class="subtab-panel subpanel-b2 space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center font-extrabold text-lg shadow">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900">Google Gemini – Nhận diện Hình ảnh Văn bản & Trợ lý Đa năng</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Trang chủ chính thức: <strong class="text-sky-700">https://gemini.google.com</strong></p>
+              </div>
+            </div>
+            <a href="https://gemini.google.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              Mở Google Gemini <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2">
+              <div class="font-extrabold text-sky-900 text-sm uppercase flex items-center gap-1.5">
+                <i data-lucide="image" class="w-4 h-4"></i> Google Gemini dùng để làm gì?
+              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>• <strong>Trích xuất chữ từ ảnh chụp (OCR thông minh):</strong> Chụp ảnh thông báo giấy, tờ rơi, bảng biểu công khai và chuyển thành chữ gõ sẵn để sửa trên máy.</li>
+                <li>• <strong>Chuyển đổi ảnh thành bảng biểu:</strong> Đọc lịch họp, lịch công tác từ ảnh chụp và sắp xếp thành bảng Thời gian – Địa điểm – Nội dung.</li>
+                <li>• <strong>Xuất trực tiếp sang Google Tài liệu (Docs):</strong> Bấm 1 nút để xuất kết quả sang Google Docs rồi tải về file Word (<code>.docx</code>).</li>
+                <li>• <strong>Lên ý tưởng kịch bản & truyền thông:</strong> Gợi ý lời thoại, câu hỏi trắc nghiệm đố vui sinh hoạt Tổ.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
+              <div class="font-extrabold text-orange-900 text-sm uppercase flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Kỹ thuật đặt câu hỏi khi gửi ảnh cho Gemini
+              </div>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>1. Tách 2 bước rõ ràng:</strong> Yêu cầu <em>“Chép lại nguyên văn trước, sau đó mới tóm tắt”</em> để dễ đối chiếu.</li>
+                <li><strong>2. Đánh dấu vùng mờ:</strong> Bắt buộc thêm lệnh: <em>“Chữ nào mờ hoặc nghi ngờ đọc sai thì ghi [KHÔNG ĐỌC RÕ], tuyệt đối không tự đoán.”</em></li>
+                <li><strong>3. Kiểm tra con số & dấu tiếng Việt:</strong> Luôn đối chiếu lại số văn bản, ngày tháng, địa danh Cà Mau sau khi xuất chữ.</li>
+                <li><strong>4. Cấm ảnh nhạy cảm:</strong> Không chụp thẻ CCCD, sổ sức khỏe hay công văn mật đưa lên.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5 Bước thao tác Gemini -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="font-extrabold text-slate-900 text-sm mb-2">Quy trình 5 bước xử lý ảnh văn bản trên Google Gemini:</div>
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B1:</strong> Vào <code>gemini.google.com</code> bằng tài khoản Google.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B2:</strong> Bấm dấu <code>+</code> tải ảnh văn bản công khai chụp rõ nét.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B3:</strong> Nhập lệnh chép nguyên văn + đánh dấu <code>[KHÔNG ĐỌC RÕ]</code>.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B4:</strong> Đối chiếu từng con số, ngày tháng với ảnh gốc.</div>
+              <div class="p-2.5 bg-white rounded-xl border border-slate-200"><strong>B5:</strong> Bấm <em>Chia sẻ → Xuất sang Google Tài liệu</em> để tải Word.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VÍ DỤ THỰC TẾ CỦA GEMINI -->
+        <div class="space-y-4">
+          <h4 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-sky-600"></i> 3 Ví dụ đặt câu hỏi thực tế cho Google Gemini
+          </h4>
+
+          <!-- Gemini Ex 1 -->
+          <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Ví dụ 1 • Trích chữ & Lập bảng lịch họp từ ảnh</span>
+              <button type="button" data-action="copy-target" data-target="gem-ex-1" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+              </button>
+            </div>
+            <h5 class="font-bold text-slate-900 text-base">Đọc ảnh thông báo lịch sinh hoạt và chuyển thành bảng 4 cột</h5>
+            <div class="p-3.5 rounded-2xl bg-sky-50/80 border-l-4 border-sky-600 text-xs sm:text-sm text-slate-800 font-medium" id="gem-ex-1">[Đính kèm ảnh thông báo lịch sinh hoạt] Hãy chép lại nguyên văn nội dung trong ảnh này. Chỗ nào bị mờ hoặc không chắc chắn thì đánh dấu [KHÔNG ĐỌC RÕ], không tự đoán. Sau đó, lập thành một bảng gồm 4 cột: Thời gian, Địa điểm, Thành phần tham dự, Nội dung chính.</div>
+            <div>
+              <button type="button" data-action="toggle-box" data-target="gem-out-1" class="text-xs font-bold text-sky-700 hover:underline flex items-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Xem kết quả mẫu Gemini trích xuất
+              </button>
+              <div id="gem-out-1" class="hidden mt-2 p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200 text-xs sm:text-sm text-slate-700 space-y-1">
+                <p><strong>Phần 1 – Nguyên văn:</strong> “Thông báo: Vào lúc 08 giờ 00 ngày 21/12/2026, tại Nhà văn hóa ấp A tổ chức sinh hoạt chuyên đề hướng dẫn cài đặt Sổ sức khỏe điện tử trên VNeID cho bà con nhân dân...”</p>
+                <p><strong>Phần 2 – Bảng tóm tắt:</strong> | 08h00 ngày 21/12/2026 | Nhà văn hóa ấp A | Tổ CNS cộng đồng & bà con nhân dân | Hướng dẫn Sổ sức khỏe điện tử VNeID |</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gemini Ex 2 -->
+          <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Ví dụ 2 • Số hóa bảng số liệu in giấy</span>
+              <button type="button" data-action="copy-target" data-target="gem-ex-2" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+              </button>
+            </div>
+            <h5 class="font-bold text-slate-900 text-base">Chuyển ảnh chụp bảng thống kê tổng hợp sang bảng tính</h5>
+            <div class="p-3.5 rounded-2xl bg-sky-50/80 border-l-4 border-sky-600 text-xs sm:text-sm text-slate-800 font-medium" id="gem-ex-2">[Đính kèm ảnh bảng thống kê tổng hợp không chứa thông tin cá nhân] Trích xuất toàn bộ bảng số liệu trong ảnh sang định dạng bảng chuẩn. Giữ nguyên từng con số theo hàng và cột, kiểm tra lại phép cộng hàng Tổng cộng và báo cho tôi biết nếu có ô nào cộng sai so với ảnh gốc.</div>
+          </div>
+
+          <!-- Gemini Ex 3 -->
+          <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">Ví dụ 3 • Lập kế hoạch 7 ngày ra quân</span>
+              <button type="button" data-action="copy-target" data-target="gem-ex-3" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+              </button>
+            </div>
+            <h5 class="font-bold text-slate-900 text-base">Lập bảng kế hoạch đợt cao điểm chuyển đổi số tại ấp</h5>
+            <div class="p-3.5 rounded-2xl bg-sky-50/80 border-l-4 border-sky-600 text-xs sm:text-sm text-slate-800 font-medium" id="gem-ex-3">Hãy lập một bảng kế hoạch chi tiết trong 7 ngày ra quân 'Đi từng ngõ, gõ từng nhà, hướng dẫn từng người dân' của Tổ Công nghệ số cộng đồng ấp [Tên ấp]. Bảng gồm các cột: Ngày thực hiện, Khu vực/Tuyến dân cư, Nội dung hỗ trợ trọng tâm, Thành viên phụ trách (để trống [CẦN BỔ SUNG]), Chỉ tiêu dự kiến.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2.3: NOTEBOOKLM PANEL -->
+      <div id="subpanel-b2-notebooklm" class="subtab-panel subpanel-b2 space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow">
+                <i data-lucide="book-open-check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900">NotebookLM – Sổ tay Tra cứu Văn bản Có Trích Dẫn Nguồn</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Trang chủ chính thức: <strong class="text-indigo-700">https://notebooklm.google.com</strong></p>
+              </div>
+            </div>
+            <a href="https://notebooklm.google.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              Mở NotebookLM <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+              <div class="font-extrabold text-indigo-900 uppercase text-xs">Công dụng đặc biệt của NotebookLM</div>
+              <p class="text-slate-700">Khác với ChatGPT tìm kiếm rộng bên ngoài, <strong>NotebookLM chỉ trả lời dựa trên bộ tài liệu (PDF, Google Docs) mà bạn nạp vào</strong> và gắn số trích dẫn <code>[1]</code>, <code>[2]</code> trỏ thẳng về đoạn gốc để bạn bấm kiểm chứng ngay lập tức.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-2">
+              <div class="font-extrabold text-orange-900 uppercase text-xs">5 Bước sử dụng chuẩn</div>
+              <ol class="list-decimal pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+                <li>Vào <code>notebooklm.google.com</code> → Bấm <strong>Tạo sổ tay mới</strong>.</li>
+                <li>Thêm nguồn công khai (đặt tên file rõ ngày, phiên bản, cơ quan ban hành).</li>
+                <li>Đặt câu hỏi giới hạn trong nguồn đã chọn (lập bảng chỉ tiêu, thành phần hồ sơ).</li>
+                <li>Bấm vào số trích dẫn <code>[1]</code> để đối chiếu câu chữ gốc & hiệu lực văn bản.</li>
+                <li>Có thể tạo <em>Tổng quan âm thanh (Audio Overview)</em> để nghe tóm tắt văn bản.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Example NotebookLM -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-indigo-800 text-xs uppercase">Ví dụ thực tế NotebookLM: Trích xuất chỉ tiêu từ Kế hoạch chuyển đổi số</span>
+              <button type="button" data-action="copy-target" data-target="nb-ex-1" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Sao chép lệnh</button>
+            </div>
+            <p id="nb-ex-1" class="text-xs sm:text-sm font-medium text-slate-800 bg-white p-3 rounded-xl border border-slate-200">Dựa trên các tài liệu kế hoạch đã tải lên, hãy liệt kê toàn bộ các chỉ tiêu chuyển đổi số cụ thể giao cho UBND cấp xã và Tổ Công nghệ số cộng đồng thực hiện trong năm 2026. Trình bày thành bảng gồm: Tên chỉ tiêu, Con số mục tiêu, và Văn bản quy định (kèm trích dẫn nguồn).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 2.4: iOFFICE & DATA CHECKER -->
+      <div id="subpanel-b2-ioffice" class="subtab-panel subpanel-b2 space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold text-orange-700">2.1. Quy trình 4 bước xử lý văn bản điện tử trên iOffice</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
+              <div class="font-extrabold text-orange-800 mb-1">1. Tiếp nhận văn bản đến</div>
+              <p class="text-slate-700">Đăng nhập hệ thống đơn vị cấp; đọc số ký hiệu, ngày ban hành, trích yếu, tệp và hạn xử lý.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
+              <div class="font-extrabold text-orange-800 mb-1">2. Phân công xử lý</div>
+              <p class="text-slate-700">Người có thẩm quyền giao người chủ trì, người phối hợp, sản phẩm và thời hạn.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
+              <div class="font-extrabold text-orange-800 mb-1">3. Dự thảo & Trình ký</div>
+              <p class="text-slate-700">Cán bộ dự thảo, đối chiếu nguồn, kiểm tra thể thức; tải bản dự thảo vào luồng trình ký.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
+              <div class="font-extrabold text-orange-800 mb-1">4. Ký số & Phát hành</div>
+              <p class="text-slate-700">Lãnh đạo ký số; văn thư cấp số, phát hành, lưu hồ sơ. <strong>Không mượn USB Token/PIN của lãnh đạo.</strong></p>
+            </div>
+          </div>
+
+          <h3 class="text-lg font-extrabold text-orange-700 pt-3">2.7. Bảng tương tác kiểm tra số liệu AI tổng hợp</h3>
+          <p class="text-xs sm:text-sm text-slate-600">Thay đổi số liệu bên dưới để kiểm tra quy tắc: <strong>Chỉ cộng từng cột cùng đơn vị; không gọi lượt hỗ trợ là số người duy nhất nếu chưa loại trùng.</strong></p>
+          <div class="overflow-x-auto rounded-2xl border border-orange-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-orange-600 text-white">
+                  <th class="py-2.5 px-4">Ấp (giả định)</th>
+                  <th class="py-2.5 px-4 text-center">Hộ tuyên truyền (hộ)</th>
+                  <th class="py-2.5 px-4 text-center">Lượt hỗ trợ (lượt)</th>
+                  <th class="py-2.5 px-4 text-center">Hồ sơ đã nộp (hồ sơ)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-orange-100">
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">Ấp A</td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="30" data-calc="ho" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="12" data-calc="luot" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="5" data-calc="hoso" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                </tr>
+                <tr class="bg-orange-50/30">
+                  <td class="py-2.5 px-4 font-bold">Ấp B</td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="25" data-calc="ho" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="10" data-calc="luot" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="3" data-calc="hoso" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 font-bold">Ấp C</td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="45" data-calc="ho" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="18" data-calc="luot" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                  <td class="py-2 px-4 text-center"><input type="number" min="0" value="7" data-calc="hoso" class="calc-inp w-20 text-center border border-slate-300 rounded-xl py-1 font-bold"></td>
+                </tr>
+                <tr class="bg-orange-100 font-extrabold text-orange-950">
+                  <td class="py-3 px-4">Tổng cộng theo cột</td>
+                  <td class="py-3 px-4 text-center text-base" id="totHo">100</td>
+                  <td class="py-3 px-4 text-center text-base" id="totLuot">40</td>
+                  <td class="py-3 px-4 text-center text-base" id="totHoso">15</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: BÀI 3 - CANVA AI VÀ VIDEO TRUYỀN THÔNG                       -->
+    <!-- =================================================================== -->
+    <section id="panel-lesson3" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-l-8 border-orange-600 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 text-xs font-extrabold uppercase">Bài 3 • Tiết 5–7 (135 phút)</span>
+          <span class="text-xs font-semibold text-slate-500">Sản phẩm: Poster A4, Ảnh vuông 1080×1080, Video 45 giây</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">CANVA AI VÀ VIDEO TRUYỀN THÔNG</h2>
+        <p class="text-sm sm:text-base text-slate-700 bg-orange-50/70 p-3.5 rounded-2xl border border-orange-200">
+          <strong>Mục tiêu:</strong> Hiểu công dụng và cách đặt lệnh thiết kế trên Canva AI để làm tờ rơi/ảnh mạng xã hội gắn mã QR; dựng video 45 giây có lời đọc, phụ đề và thông điệp an toàn bằng CapCut.
+        </p>
+      </div>
+
+      <!-- SMOOTH SUB-TABS FOR LESSON 3 -->
+      <div class="bg-white p-2 rounded-2xl border border-orange-200 shadow-sm flex flex-wrap gap-1.5" role="tablist">
+        <button type="button" data-subtab-group="b3" data-subtab="b3-canva" class="subtab-btn-b3 flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-600 text-white shadow-sm flex items-center justify-center gap-2">
+          <i data-lucide="palette" class="w-4 h-4"></i> Canva AI (Công dụng, 7 Bước & Ví dụ)
+        </button>
+        <button type="button" data-subtab-group="b3" data-subtab="b3-capcut" class="subtab-btn-b3 flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-50 text-slate-700 hover:bg-orange-100 flex items-center justify-center gap-2">
+          <i data-lucide="clapperboard" class="w-4 h-4 text-orange-600"></i> CapCut Video 45s & Kịch bản mẫu
+        </button>
+      </div>
+
+      <!-- SUBTAB 3.1: CANVA AI -->
+      <div id="subpanel-b3-canva" class="subtab-panel subpanel-b3 active space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Công dụng & 7 bước -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 pb-3">
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900">Canva AI dùng để làm gì?</h3>
+                <p class="text-xs text-slate-500">Trang chủ: <strong class="text-orange-700">https://canva.com</strong></p>
+              </div>
+              <a href="https://canva.com" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1">
+                Mở Canva <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+              <div class="font-extrabold text-orange-900 uppercase text-xs">4 Công dụng thiết thực cho Tổ Công nghệ số:</div>
+              <p>• <strong>Thiết kế Tờ rơi A4 (21 × 29,7 cm):</strong> In dán tại Nhà văn hóa ấp, quầy giao dịch một cửa.</p>
+              <p>• <strong>Thiết kế Ảnh vuông (1080 × 1080 px):</strong> Đăng nhóm Zalo khu dân cư, trang Facebook xã/phường.</p>
+              <p>• <strong>Magic Write & Gợi ý thiết kế AI:</strong> Rút gọn câu chữ dài thành các gạch đầu dòng ngắn gọn, dễ đọc.</p>
+              <p>• <strong>Tạo mã QR tích hợp trực tiếp:</strong> Chuyển đường dẫn <code>dichvucong.gov.vn</code> thành mã QR quét bằng camera điện thoại.</p>
+            </div>
+
+            <h4 class="font-extrabold text-slate-900 text-base">3.1. Quy trình 7 bước thiết kế chuẩn trên Canva</h4>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c1" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c1" class="cursor-pointer"><strong>Bước 1:</strong> Truy cập <code>canva.com</code> hoặc ứng dụng Canva chính thức; đăng nhập.</label>
+              </div>
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c2" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c2" class="cursor-pointer"><strong>Bước 2:</strong> Chọn khổ <strong>A4 dọc (21 × 29,7 cm)</strong> để in hoặc <strong>1080 × 1080 px</strong> để đăng ảnh.</label>
+              </div>
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c3" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c3" class="cursor-pointer"><strong>Bước 3:</strong> Tìm mẫu có sẵn hoặc dùng gợi ý thiết kế AI; chọn bố cục tiêu đề, nội dung, hành động.</label>
+              </div>
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c4" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c4" class="cursor-pointer"><strong>Bước 4:</strong> Thay toàn bộ chữ mẫu, dùng <em>Magic Write</em> rút gọn ý; kiểm tra kỹ dấu tiếng Việt.</label>
+              </div>
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c5" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c5" class="cursor-pointer"><strong>Bước 5:</strong> Chèn ảnh được phép sử dụng; không để ảnh làm che khuất chữ.</label>
+              </div>
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c6" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c6" class="cursor-pointer"><strong>Bước 6:</strong> Mở mục <em>Ứng dụng → QR Code</em>, nhập địa chỉ chính thức đã kiểm tra; đặt mã ở vùng nền sáng tương phản và quét thử bằng điện thoại khác.</label>
+              </div>
+              <div class="step-item p-2.5 rounded-xl border border-slate-200 flex items-start gap-2.5">
+                <input type="checkbox" id="b3_c7" class="progress-check mt-1 w-4 h-4 accent-orange-600">
+                <label for="b3_c7" class="cursor-pointer"><strong>Bước 7:</strong> Tải <strong>PNG</strong> để gửi nhóm Zalo hoặc <strong>PDF bản in</strong> để in; mở tệp kiểm tra trước khi phát hành.</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Visual Poster Preview & Layout Rules -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm">
+              <div class="text-xs font-extrabold uppercase text-orange-700 mb-2">Mô phỏng Poster A4 chuẩn bố cục (3.2)</div>
+              <div class="rounded-2xl bg-gradient-to-b from-orange-600 to-amber-600 text-white p-4 space-y-2.5 shadow-md">
+                <div class="text-center border-b border-white/25 pb-2">
+                  <div class="text-[10px] uppercase tracking-widest text-amber-200 font-bold">Tổ Công nghệ số cộng đồng</div>
+                  <div class="text-base font-extrabold">5 BƯỚC NỘP HỒ SƠ DỊCH VỤ CÔNG</div>
+                </div>
+                <div class="space-y-1.5 text-xs">
+                  <div class="bg-white/15 px-2.5 py-1.5 rounded-lg"><strong>1.</strong> Mở cổng chính thức <code>dichvucong.gov.vn</code></div>
+                  <div class="bg-white/15 px-2.5 py-1.5 rounded-lg"><strong>2.</strong> Đăng nhập an toàn bằng VNeID</div>
+                  <div class="bg-white/15 px-2.5 py-1.5 rounded-lg"><strong>3.</strong> Tìm thủ tục và đọc yêu cầu</div>
+                  <div class="bg-white/15 px-2.5 py-1.5 rounded-lg"><strong>4.</strong> Kiểm tra, gửi hồ sơ</div>
+                  <div class="bg-white/15 px-2.5 py-1.5 rounded-lg"><strong>5.</strong> Theo dõi và thanh toán (nếu có)</div>
+                </div>
+                <div class="bg-white text-slate-900 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                  <div class="text-[11px] leading-tight">
+                    <div class="font-extrabold text-red-600">KHÔNG CHIA SẺ OTP!</div>
+                    <div class="text-slate-600">Quét mã vào trang chính thức:</div>
+                    <div class="font-mono font-bold text-orange-700">dichvucong.gov.vn</div>
+                  </div>
+                  <svg class="w-12 h-12 shrink-0 border border-slate-300 p-1 rounded" viewBox="0 0 36 36" fill="#0f172a">
+                    <rect x="2" y="2" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2"/><rect x="5" y="5" width="4" height="4"/>
+                    <rect x="24" y="2" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2"/><rect x="27" y="5" width="4" height="4"/>
+                    <rect x="2" y="24" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="2"/><rect x="5" y="27" width="4" height="4"/>
+                    <rect x="14" y="14" width="8" height="8"/><rect x="25" y="25" width="6" height="6"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-orange-200 shadow-sm text-xs space-y-2">
+              <div class="font-extrabold text-slate-900 text-sm">3.2. Nguyên tắc bố cục & tiếp cận</div>
+              <p>• <strong>Tiêu đề:</strong> 1 thông điệp chính, chữ đậm, tương phản cao.</p>
+              <p>• <strong>Nội dung:</strong> 3–5 ý, mỗi ý ngắn gọn, tránh thuật ngữ khó.</p>
+              <p>• <strong>Màu sắc:</strong> 2–3 màu chủ đạo; không chỉ dùng màu để phân biệt đúng/sai.</p>
+              <p>• <strong>Mã QR:</strong> Nền sáng, có khoảng trống, kèm tên đích dễ đọc.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 VÍ DỤ ĐẶT CÂU LỆNH CHO CANVA AI -->
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+          <h4 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="wand-2" class="w-5 h-5 text-orange-600"></i> 3 Ví dụ đặt câu lệnh tạo nội dung & ý tưởng thiết kế cho Canva AI
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded bg-orange-600 text-white text-[11px] font-bold">Ví dụ 1 • Tờ rơi A4 DVC</span>
+                <p id="canva-ex-1" class="text-slate-800 font-medium">Hãy viết nội dung ngắn gọn để thiết kế một tờ rơi khổ A4 hướng dẫn người dân '5 BƯỚC NỘP HỒ SƠ DỊCH VỤ CÔNG TRỰC TUYẾN TẠI NHÀ'. Yêu cầu: Tiêu đề chính thật nổi bật, mỗi bước chỉ gói gọn trong 1 câu ngắn dưới 15 từ, kèm 1 câu khẩu hiệu không chia sẻ OTP ở cuối trang.</p>
+              </div>
+              <button type="button" data-action="copy-target" data-target="canva-ex-1" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">Sao chép câu lệnh</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded bg-orange-600 text-white text-[11px] font-bold">Ví dụ 2 • Ảnh vuông Facebook/Zalo</span>
+                <p id="canva-ex-2" class="text-slate-800 font-medium">Tôi muốn dùng Canva để làm một bức ảnh vuông 1080x1080 đăng Facebook xã tuyên truyền về Phong trào 'Bình dân học vụ số' tại Cà Mau. Hãy gợi ý cho tôi: (1) Tiêu đề chính trên ảnh; (2) 3 ý phụ ngắn gọn; (3) Gợi ý màu sắc và hình ảnh minh họa phù hợp.</p>
+              </div>
+              <button type="button" data-action="copy-target" data-target="canva-ex-2" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">Sao chép câu lệnh</button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span class="px-2.5 py-0.5 rounded bg-orange-600 text-white text-[11px] font-bold">Ví dụ 3 • Poster Cảnh báo lừa đảo</span>
+                <p id="canva-ex-3" class="text-slate-800 font-medium">Dùng Magic Write rút gọn thông điệp '3 KHÔNG – 2 PHẢI' phòng chống lừa đảo trực tuyến thành 5 gạch đầu dòng siêu ngắn (mỗi dòng tối đa 10 chữ) để dán vào Poster A4 treo ở Nhà văn hóa ấp.</p>
+              </div>
+              <button type="button" data-action="copy-target" data-target="canva-ex-3" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">Sao chép câu lệnh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 3.2: CAPCUT 45S -->
+      <div id="subpanel-b3-capcut" class="subtab-panel subpanel-b3 space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-4">
+          <h3 class="text-xl font-extrabold text-slate-900">3.3. Quy trình 6 bước tạo video 45 giây bằng CapCut</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200"><strong>Bước 1:</strong> Dùng ChatGPT/Gemini tạo kịch bản 45s chia cảnh và lời thoại; kiểm tra thông tin.</div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200"><strong>Bước 2:</strong> Mở CapCut, tạo dự án mới, thêm hình ảnh/video hợp lệ theo kịch bản.</div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200"><strong>Bước 3:</strong> Thêm văn bản lời thoại, chọn <em>Đọc văn bản</em> giọng tiếng Việt hoặc tự thu âm.</div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200"><strong>Bước 4:</strong> Căn thời lượng hình khớp với tiếng đọc; giảm nhạc nền nhỏ để lời rõ.</div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200"><strong>Bước 5:</strong> Tạo <em>Phụ đề tự động</em> tiếng Việt, sửa lỗi chính tả nhận dạng; đặt chữ gọn trong khung.</div>
+            <div class="p-3.5 rounded-2xl bg-orange-50 border border-orange-200"><strong>Bước 6:</strong> Xem lại toàn bộ, xuất MP4 1080p, đăng lên kênh được đơn vị phê duyệt.</div>
+          </div>
+
+          <h4 class="font-extrabold text-slate-900 pt-2">3.4. Kịch bản mẫu 45 giây: Thanh toán mã QR an toàn</h4>
+          <div class="overflow-x-auto rounded-2xl border border-orange-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-orange-600 text-white">
+                  <th class="py-2.5 px-4 w-28">Thời lượng</th>
+                  <th class="py-2.5 px-4 w-1/3">Cảnh minh họa</th>
+                  <th class="py-2.5 px-4">Lời đọc</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-orange-100">
+                <tr><td class="py-2.5 px-4 font-bold text-orange-700">0–8 giây</td><td class="py-2.5 px-4">Quầy hàng, mã QR minh họa</td><td class="py-2.5 px-4">Bà con có thể thanh toán bằng mã QR khi mua hàng.</td></tr>
+                <tr class="bg-orange-50/40"><td class="py-2.5 px-4 font-bold text-orange-700">8–18 giây</td><td class="py-2.5 px-4">Điện thoại mô phỏng quét mã</td><td class="py-2.5 px-4">Mở ứng dụng ngân hàng của mình và quét đúng mã của người bán.</td></tr>
+                <tr><td class="py-2.5 px-4 font-bold text-orange-700">18–30 giây</td><td class="py-2.5 px-4">Màn hình giả lập xác nhận</td><td class="py-2.5 px-4">Kiểm tra tên người nhận, số tiền rồi mới xác nhận.</td></tr>
+                <tr class="bg-orange-50/40"><td class="py-2.5 px-4 font-bold text-orange-700">30–39 giây</td><td class="py-2.5 px-4">Người bán kiểm tra giao dịch</td><td class="py-2.5 px-4">Người bán kiểm tra tiền thực nhận, không chỉ nhìn ảnh chụp giao dịch.</td></tr>
+                <tr><td class="py-2.5 px-4 font-bold text-orange-700">39–45 giây</td><td class="py-2.5 px-4">Thông điệp cuối</td><td class="py-2.5 px-4">Không chia sẻ mật khẩu hay mã OTP. Thanh toán tiện lợi, an toàn.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-red-800 bg-red-50 p-3 rounded-xl border border-red-200">
+            <strong>Lưu ý:</strong> Không quay màn hình ngân hàng thật, không dùng giọng giả mạo cán bộ. Nếu giọng AI đọc sai địa danh, sửa văn bản hoặc thu âm lại.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BÀI 4 - AN TOÀN THÔNG TIN VÀ PHÒNG CHỐNG LỪA ĐẢO             -->
+    <!-- =================================================================== -->
+    <section id="panel-lesson4" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-l-8 border-red-600 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-extrabold uppercase">Bài 4 • Tiết 8 (45 phút)</span>
+          <span class="text-xs font-semibold text-slate-500">Sản phẩm: Xử lý tình huống & Bài tổng hợp 10 điểm</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">AN TOÀN THÔNG TIN VÀ PHÒNG CHỐNG LỪA ĐẢO</h2>
+        <p class="text-sm sm:text-base text-slate-700 bg-red-50/70 p-3.5 rounded-2xl border border-red-200">
+          <strong>Mục tiêu:</strong> Nhận diện dấu hiệu rủi ro, biết dừng thao tác, xác minh và xử lý an toàn khi nghi ngờ bị lừa đảo.
+        </p>
+      </div>
+
+      <!-- Quy tắc vàng 3 KHÔNG - 2 PHẢI -->
+      <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-orange-950 to-slate-900 text-white p-6 shadow-lg space-y-4">
+        <h3 class="text-xl font-extrabold text-amber-400 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-6 h-6"></i> 4.2. Quy tắc vàng: 3 KHÔNG – 2 PHẢI
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-red-950/70 border border-red-500/40 rounded-2xl p-4 space-y-2">
+            <div class="font-extrabold text-red-300 uppercase text-xs">3 KHÔNG TUYỆT ĐỐI</div>
+            <p><strong>1. KHÔNG</strong> đưa dữ liệu mật hoặc dữ liệu cá nhân không được phép lên AI công cộng.</p>
+            <p><strong>2. KHÔNG</strong> bấm liên kết lạ hoặc cài ứng dụng không rõ nguồn gốc (tệp <code>.apk</code>).</p>
+            <p><strong>3. KHÔNG</strong> cung cấp mật khẩu, OTP, mã bảo mật hoặc quyền điều khiển thiết bị cho người khác.</p>
+          </div>
+          <div class="bg-emerald-950/70 border border-emerald-500/40 rounded-2xl p-4 space-y-2">
+            <div class="font-extrabold text-emerald-300 uppercase text-xs">2 PHẢI BẮT BUỘC</div>
+            <p><strong>1. PHẢI</strong> xác minh bằng kênh chính thức độc lập (gọi số đã biết, đến trực tiếp UBND/Công an xã).</p>
+            <p><strong>2. PHẢI</strong> thiết lập xác thực phù hợp, bật bảo mật hai lớp (2FA) và giữ thiết bị cập nhật.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.1 & 4.3 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900">4.1. Ba tình huống lừa đảo phổ biến</h3>
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-orange-50/60 border border-orange-200">
+              <div class="font-bold text-red-700">1. Giả mạo video, giọng nói (Deepfake)</div>
+              <p class="text-slate-700 text-xs sm:text-sm mt-1">Giả danh người quen hoặc cán bộ, hối thúc chuyển tiền/cài app. Video trông thật vẫn có thể giả. <strong>Xử lý:</strong> Tắt cuộc gọi, gọi lại số đã biết.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50/60 border border-orange-200">
+              <div class="font-bold text-red-700">2. Liên kết cài ứng dụng giả (.apk)</div>
+              <p class="text-slate-700 text-xs sm:text-sm mt-1">Tin nhắn dụ nhận trợ cấp, cập nhật VNeID từ nguồn lạ. <strong>Xử lý:</strong> Không mở/cài; chỉ tải từ kho chính thức.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-orange-50/60 border border-orange-200">
+              <div class="font-bold text-red-700">3. Mạo danh hỗ trợ DVC hoặc hoàn thuế</div>
+              <p class="text-slate-700 text-xs sm:text-sm mt-1">Yêu cầu OTP, chia sẻ màn hình hoặc chuyển tiền xác minh. <strong>Xử lý:</strong> Từ chối ngay, liên hệ đầu mối chính thức.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-red-700">4.3. Quy trình 5 bước khi nghi ngờ đã bị lừa</h3>
+          <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
+            <li><strong>Dừng ngay:</strong> Ngừng chuyển tiền và ngắt liên lạc với đối tượng.</li>
+            <li><strong>Ngắt mạng:</strong> Nếu nghi điện thoại bị điều khiển, tắt Wi-Fi/4G ngay và dùng <em>thiết bị an toàn khác</em> gọi hotline chính thức của ngân hàng.</li>
+            <li><strong>Đổi mật khẩu:</strong> Đổi mật khẩu từ thiết bị sạch, thu hồi phiên đăng nhập.</li>
+            <li><strong>Lưu bằng chứng & Trình báo:</strong> Lưu tin nhắn, sao kê giao dịch (không phát tán lên mạng) và trình báo cơ quan Công an.</li>
+            <li><strong>Cảnh giác lần 2:</strong> Không tin các dịch vụ quảng cáo “lấy lại tiền đã mất”.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Interactive Scenario Trainer -->
+      <div class="bg-white rounded-3xl p-6 border-2 border-orange-400 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="zap" class="w-5 h-5 text-orange-600"></i> Thực hành xử lý tình huống phản xạ nhanh
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="font-bold text-slate-900">Tình huống 1: Cuộc gọi video lạ</div>
+            <p class="text-xs text-slate-600">Người mặc sắc phục gọi video yêu cầu đọc mã OTP để cập nhật VNeID.</p>
+            <button type="button" data-action="scenario" data-sc="1" data-ok="0" class="w-full text-left p-2 rounded-xl bg-white border border-slate-300 hover:bg-orange-50 text-xs">A. Đọc mã OTP để được hỗ trợ ngay.</button>
+            <button type="button" data-action="scenario" data-sc="1" data-ok="1" class="w-full text-left p-2 rounded-xl bg-white border border-slate-300 hover:bg-orange-50 text-xs">B. Tắt máy ngay, đến Công an xã kiểm tra.</button>
+            <div id="sc-msg-1" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="font-bold text-slate-900">Tình huống 2: Link cài file .APK</div>
+            <p class="text-xs text-slate-600">Tin nhắn lạ gửi link tải <code>HoTro_2026.apk</code> để nhận tiền trợ cấp.</p>
+            <button type="button" data-action="scenario" data-sc="2" data-ok="1" class="w-full text-left p-2 rounded-xl bg-white border border-slate-300 hover:bg-orange-50 text-xs">A. Không bấm link, không cài tệp APK.</button>
+            <button type="button" data-action="scenario" data-sc="2" data-ok="0" class="w-full text-left p-2 rounded-xl bg-white border border-slate-300 hover:bg-orange-50 text-xs">B. Tải về cài thử xem có tiền thật không.</button>
+            <div id="sc-msg-2" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="font-bold text-slate-900">Tình huống 3: File Excel chứa CCCD</div>
+            <p class="text-xs text-slate-600">Cán bộ có bảng Excel 200 hộ dân kèm số CCCD muốn nhờ AI thống kê.</p>
+            <button type="button" data-action="scenario" data-sc="3" data-ok="0" class="w-full text-left p-2 rounded-xl bg-white border border-slate-300 hover:bg-orange-50 text-xs">A. Tải nguyên file Excel lên ChatGPT.</button>
+            <button type="button" data-action="scenario" data-sc="3" data-ok="1" class="w-full text-left p-2 rounded-xl bg-white border border-slate-300 hover:bg-orange-50 text-xs">B. Xóa hết cột họ tên, CCCD, SĐT trước khi dùng.</button>
+            <div id="sc-msg-3" class="hidden p-2.5 rounded-xl text-xs font-semibold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4.4 Phân loại dữ liệu & 4.5 Thang điểm 10 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">4.4. Phân loại dữ liệu trước khi dùng AI</h3>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-orange-600 text-white"><th class="py-2 px-3">Loại dữ liệu</th><th class="py-2 px-3">Cách xử lý</th></tr>
+            </thead>
+            <tbody class="divide-y divide-orange-100">
+              <tr><td class="py-2 px-3 font-bold">Văn bản công khai</td><td class="py-2 px-3">Có thể dùng nếu phù hợp quy định.</td></tr>
+              <tr class="bg-orange-50/40"><td class="py-2 px-3 font-bold">Số liệu tổng hợp giả lập</td><td class="py-2 px-3">Ưu tiên dùng học tập; không suy ra cá nhân.</td></tr>
+              <tr><td class="py-2 px-3 font-bold text-red-700">Hồ sơ dân cư, y tế, tài khoản</td><td class="py-2 px-3">Không đưa lên AI công cộng.</td></tr>
+              <tr class="bg-orange-50/40"><td class="py-2 px-3 font-bold text-red-700">Văn bản mật, nội bộ hạn chế</td><td class="py-2 px-3">Tuân thủ quy chế; không tải lên dịch vụ ngoài.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 border border-orange-200/80 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">4.5. Bài thực hành tổng hợp & Thang điểm đề xuất</h3>
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-800 text-white"><th class="py-2 px-3">Sản phẩm đánh giá cuối khóa</th><th class="py-2 px-3 text-center w-20">Điểm</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="py-2 px-3">Phiếu tra cứu thủ tục chính thức, không nộp thật</td><td class="py-2 px-3 text-center font-bold">2</td></tr>
+              <tr class="bg-slate-50"><td class="py-2 px-3">Báo cáo AI có số liệu đúng, không lộ dữ liệu</td><td class="py-2 px-3 text-center font-bold">3</td></tr>
+              <tr><td class="py-2 px-3">Poster có QR đã kiểm tra</td><td class="py-2 px-3 text-center font-bold">2</td></tr>
+              <tr class="bg-slate-50"><td class="py-2 px-3">Video ngắn dễ hiểu</td><td class="py-2 px-3 text-center font-bold">2</td></tr>
+              <tr><td class="py-2 px-3">Giải thích tình huống lừa đảo đúng</td><td class="py-2 px-3 text-center font-bold">1</td></tr>
+              <tr class="bg-orange-100 font-extrabold text-orange-950"><td class="py-2 px-3">Tổng cộng (Tiêu chí an toàn là bắt buộc)</td><td class="py-2 px-3 text-center">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: PHÒNG LUYỆN ĐẶT LỆNH & THƯ VIỆN 18 CÂU LỆNH MẪU              -->
+    <!-- =================================================================== -->
+    <section id="panel-prompts" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-l-8 border-amber-500 shadow-sm space-y-2">
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold uppercase">Phụ lục thực hành • Ghép lệnh tự động</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">PHÒNG LUYỆN ĐẶT CÂU HỎI & THƯ VIỆN 18 CÂU LỆNH CHUẨN</h2>
+        <p class="text-sm text-slate-600">Tự ghép câu lệnh theo công thức 5 thành phần bên dưới hoặc điền biến số <code>[...]</code> vào 18 mẫu chuẩn và bấm sao chép ngay.</p>
+      </div>
+
+      <!-- INTERACTIVE PROMPT SANDBOX (5-PART FORMULA BUILDER) -->
+      <div class="bg-white rounded-3xl p-6 border-2 border-orange-300 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-orange-700 flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i> Phòng Luyện Ghép Câu Lệnh 5 Thành Phần (Prompt Sandbox)
+          </h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-orange-100 text-orange-800">Tự động lắp ghép theo thời gian thực</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">1. Vai trò (Role):</label>
+            <select id="sbRole" class="sb-input w-full p-2.5 rounded-xl border border-slate-300 bg-white font-medium">
+              <option value="Bạn là Tổ trưởng Tổ Công nghệ số cộng đồng tại tỉnh Cà Mau.">Tổ trưởng Tổ Công nghệ số cộng đồng</option>
+              <option value="Bạn là chuyên viên văn phòng UBND xã tại tỉnh Cà Mau.">Chuyên viên văn phòng UBND xã</option>
+              <option value="Bạn là tuyên truyền viên chuyển đổi số cơ sở.">Tuyên truyền viên chuyển đổi số</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">2. Nhiệm vụ (Task):</label>
+            <select id="sbTask" class="sb-input w-full p-2.5 rounded-xl border border-slate-300 bg-white font-medium">
+              <option value="Hãy soạn một tin nhắn thông báo mời bà con tham dự buổi hướng dẫn VNeID và phòng chống lừa đảo.">Soạn tin nhắn Zalo mời bà con</option>
+              <option value="Hãy soạn Báo cáo kết quả hoạt động tuần này của Tổ.">Soạn Báo cáo kết quả hoạt động tuần</option>
+              <option value="Hãy giải thích quy trình nộp hồ sơ trực tuyến thành 4 bước thật đơn giản cho người lớn tuổi.">Giải thích thủ tục cho người cao tuổi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">3. Định dạng & Độ dài:</label>
+            <select id="sbFormat" class="sb-input w-full p-2.5 rounded-xl border border-slate-300 bg-white font-medium">
+              <option value="Trình bày ngắn gọn dưới 120 chữ, có gạch đầu dòng rõ ràng, giọng văn gần gũi dễ hiểu.">Ngắn gọn dưới 120 chữ, dễ hiểu</option>
+              <option value="Trình bày chuẩn thể thức báo cáo hành chính, tách rõ Kết quả, Khó khăn, Đề xuất.">Chuẩn thể thức báo cáo hành chính</option>
+              <option value="Trình bày dạng bảng biểu dễ theo dõi.">Dạng bảng biểu thống kê</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">4. Dữ liệu thực tế (đã ẩn danh):</label>
+            <input type="text" id="sbData" value="Địa điểm: Nhà văn hóa ấp 1; Thời gian: 19h00 ngày 20/12/2026; Đã hỗ trợ 25 hộ dân." class="sb-input w-full p-2.5 rounded-xl border border-slate-300 bg-white">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">5. Ràng buộc an toàn:</label>
+            <input type="text" id="sbConstraint" value="Không tự thêm số liệu, căn cứ hoặc số điện thoại; thiếu thông tin thì ghi [CẦN BỔ SUNG]." class="sb-input w-full p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-slate-700" readonly>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-orange-50 border-l-4 border-orange-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="sbOutput" class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed"></p>
+          <button type="button" data-action="copy-target" data-target="sbOutput" class="shrink-0 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="copy" class="w-4 h-4"></i> Sao chép lệnh vừa ghép
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills for 18 Prompts -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-action="filter-prompts" data-group="all" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow-sm">Tất cả (18 câu)</button>
+        <button type="button" data-action="filter-prompts" data-group="1" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-orange-200 text-slate-700 hover:bg-orange-50">Nhóm 1: Hành chính (1–5)</button>
+        <button type="button" data-action="filter-prompts" data-group="2" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-orange-200 text-slate-700 hover:bg-orange-50">Nhóm 2: NotebookLM (6–8)</button>
+        <button type="button" data-action="filter-prompts" data-group="3" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-orange-200 text-slate-700 hover:bg-orange-50">Nhóm 3: Tuyên truyền (9–13)</button>
+        <button type="button" data-action="filter-prompts" data-group="4" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-orange-200 text-slate-700 hover:bg-orange-50">Nhóm 4: Canva & Tình huống (14–18)</button>
+      </div>
+
+      <!-- 18 Prompts Container -->
+      <div id="promptsContainer" class="space-y-4"></div>
+    </section>
+
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: TRẮC NGHIỆM 10 CÂU CHẤM ĐIỂM TỰ ĐỘNG                         -->
+    <!-- =================================================================== -->
+    <section id="panel-quiz" class="tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 border-l-8 border-emerald-600 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase">Kiểm tra kiến thức tổng hợp</span>
+          <span id="quizScoreText" class="hidden px-4 py-1 rounded-full bg-orange-600 text-white text-sm font-extrabold"></span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">BÀI TRẮC NGHIỆM ÔN TẬP (10 CÂU HỎI)</h2>
+        <p class="text-sm text-slate-600">Bao quát VNeID, Dịch vụ công, ChatGPT, Google Gemini, NotebookLM, Canva AI, CapCut và An toàn thông tin.</p>
+      </div>
+
+      <div id="quizList" class="space-y-4"></div>
+
+      <div class="flex flex-wrap gap-3">
+        <button type="button" data-action="grade-quiz" class="px-6 py-3 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> Nộp bài & Chấm điểm ngay
+        </button>
+        <button type="button" data-action="reset-quiz" class="px-5 py-3 rounded-2xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm transition">
+          Làm lại bài trắc nghiệm
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold items-center gap-2.5 border border-orange-500/40">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-400 shrink-0"></i>
+    <span id="toastText">Đã sao chép!</span>
+  </div>
+
+  <!-- MODULAR, ZERO-LAG VANILLA JAVASCRIPT -->
+  <script>
+    (function() {
+      'use strict';
+
+      // =======================================================================
+      // 1. STATIC DATA DEFINITIONS
+      // =======================================================================
+      const DVC_STEPS = {
+        1: {
+          title: "Bước 1: Truy cập cổng chính thức & Đăng nhập VNeID",
+          desc: "Tự gõ địa chỉ dichvucong.gov.vn trên trình duyệt (không bấm link quảng cáo lạ). Chọn đăng nhập bằng Tài khoản Định danh điện tử (VNeID).",
+          badge: "VNeID Mức 2",
+          note: "Chính chủ tự quét mã QR hoặc tự nhập mật khẩu & Passcode 6 số."
+        },
+        2: {
+          title: "Bước 2: Tìm đúng thủ tục hành chính & Đọc điều kiện",
+          desc: "Gõ từ khóa thủ tục (ví dụ: Đăng ký khai sinh), chọn đúng Tỉnh Cà Mau và cấp xã/phường. Đọc kỹ cơ quan thẩm quyền, thành phần hồ sơ, thời hạn và lệ phí.",
+          badge: "Kiểm tra điều kiện",
+          note: "Không mặc định mọi thủ tục đều thuộc UBND cấp xã."
+        },
+        3: {
+          title: "Bước 3: Điền biểu mẫu & Đính kèm giấy tờ rõ nét",
+          desc: "Kiểm tra dữ liệu cá nhân được hệ thống điền sẵn. Chụp ảnh/scan giấy tờ đính kèm thẳng góc, đủ sáng, không mất chữ.",
+          badge: "Kiểm tra dữ liệu",
+          note: "Không tải hồ sơ cá nhân lên các trang web nén tệp công cộng."
+        },
+        4: {
+          title: "Bước 4: Đọc lại, Ký số (nếu cần) & Gửi hồ sơ",
+          desc: "Rà soát lại toàn bộ thông tin đã khai, thực hiện ký số nếu thủ tục yêu cầu, bấm Gửi hồ sơ khi chính chủ đồng ý và lưu lại Mã hồ sơ.",
+          badge: "Lưu mã hồ sơ",
+          note: "Trong buổi tập huấn chỉ thực hành tới bước này, dừng trước thao tác gửi thật."
+        },
+        5: {
+          title: "Bước 5: Theo dõi trạng thái & Thanh toán chính thức",
+          desc: "Dùng Mã hồ sơ tra cứu tiến độ. Nếu có yêu cầu bổ sung thì đọc kỹ lý do. Chỉ thanh toán phí qua luồng chính thức trên cổng.",
+          badge: "Tra cứu tiến độ",
+          note: "Đối chiếu đúng số tiền và tên đơn vị thụ hưởng trước khi xác nhận."
+        }
+      };
+
+      const PROMPTS_18 = [
+        { id: 1, g: 1, gName: "Nhóm 1: Văn bản hành chính", title: "1. Tóm tắt công văn chỉ đạo dài", vars: [{ k: "noi_dung", l: "Nội dung công văn công khai", p: "Dán nội dung công văn không mật vào đây..." }], tpl: "Bạn là chuyên viên văn phòng UBND xã. Hãy tóm tắt nội dung văn bản dưới đây thành 3 mục ngắn gọn: (1) Mục đích chính; (2) Nhiệm vụ cụ thể của UBND xã và Tổ Công nghệ số cộng đồng; (3) Thời hạn hoàn thành. Trình bày dạng gạch đầu dòng, súc tích: [{noi_dung}]." },
+        { id: 2, g: 1, gName: "Nhóm 1: Văn bản hành chính", title: "2. Soạn Báo cáo tuần/tháng Tổ Công nghệ số", vars: [{ k: "ap", l: "Tên ấp", p: "Ấp 1" }, { k: "xa", l: "Tên xã", p: "Tân Thành" }, { k: "x", l: "Số hộ tuyên truyền", p: "35" }, { k: "y", l: "Số VNeID mức 2", p: "20" }, { k: "z", l: "Số hồ sơ DVC", p: "12" }, { k: "kk", l: "Khó khăn", p: "Sóng mạng yếu ở khu vực cuối tuyến" }], tpl: "Đóng vai Tổ trưởng Tổ Công nghệ số cộng đồng ấp [{ap}], xã [{xa}], tỉnh Cà Mau. Hãy viết Báo cáo kết quả hoạt động tuần này với các số liệu: tuyên truyền tại [{x}] hộ dân; hướng dẫn cài đặt VNeID mức 2 cho [{y}] người; hỗ trợ [{z}] hồ sơ dịch vụ công trực tuyến. Khó khăn: [{kk}]. Trình bày chuẩn thể thức báo cáo hành chính, có phần phương hướng tuần tới." },
+        { id: 3, g: 1, gName: "Nhóm 1: Văn bản hành chính", title: "3. Soạn Tờ trình đề xuất hỗ trợ hoạt động", vars: [{ k: "xa", l: "Tên xã", p: "Tân Thành" }, { k: "dx", l: "Nội dung đề xuất", p: "in ấn 200 tờ rơi hướng dẫn VNeID và trang bị bảng mã QR thanh toán tại nhà văn hóa ấp" }], tpl: "Hãy soạn thảo một Tờ trình của Tổ Công nghệ số cộng đồng gửi UBND xã [{xa}] về việc đề xuất hỗ trợ [{dx}]. Văn phong hành chính chuẩn mực, lý do thuyết phục, rõ ràng." },
+        { id: 4, g: 1, gName: "Nhóm 1: Văn bản hành chính", title: "4. Soạn Giấy mời họp triển khai chuyển đổi số", vars: [{ k: "xa", l: "Tên xã", p: "Tân Thành" }, { k: "tg", l: "Giờ, ngày họp", p: "08 giờ 00, ngày 22/12/2026" }, { k: "dd", l: "Địa điểm", p: "Hội trường UBND xã" }], tpl: "Soạn Giấy mời họp của UBND xã [{xa}] mời thành viên Ban chỉ đạo Chuyển đổi số xã và Tổ trưởng Tổ Công nghệ số cộng đồng các ấp tham dự cuộc họp đánh giá tiến độ cấp chữ ký số cá nhân. Thời gian: [{tg}]; Địa điểm: [{dd}]. Trình bày đúng chuẩn mẫu Giấy mời hành chính." },
+        { id: 5, g: 1, gName: "Nhóm 1: Văn bản hành chính", title: "5. Tổng hợp số liệu nhiều ấp thành bảng", vars: [{ k: "sl", l: "Tin nhắn số liệu các ấp (đã ẩn danh)", p: "Ấp A: 30 hộ, 15 VNeID, 5 DVC. Ấp B: 25 hộ, 10 VNeID, 3 DVC." }], tpl: "Hãy tổng hợp các số liệu báo cáo rời rạc dưới đây thành một bảng thống kê hoàn chỉnh gồm các cột: STT, Tên ấp, Số hộ đã tuyên truyền, Số tài khoản VNeID đã kích hoạt, Số hồ sơ DVC đã nộp, và tính hàng Tổng cộng ở cuối bảng: [{sl}]." },
+        { id: 6, g: 2, gName: "Nhóm 2: NotebookLM", title: "6. Trích xuất chỉ tiêu giao cho cấp xã/ấp", vars: [], tpl: "Dựa trên các tài liệu kế hoạch đã tải lên, hãy liệt kê toàn bộ các chỉ tiêu chuyển đổi số cụ thể giao cho UBND cấp xã và Tổ Công nghệ số cộng đồng thực hiện trong năm 2026. Trình bày thành bảng gồm: Tên chỉ tiêu, Con số mục tiêu, và Văn bản quy định." },
+        { id: 7, g: 2, gName: "Nhóm 2: NotebookLM", title: "7. Đối chiếu điều kiện và thành phần hồ sơ", vars: [{ k: "tt", l: "Tên thủ tục", p: "Đăng ký khai sinh liên thông" }], tpl: "Theo tài liệu hướng dẫn thủ tục hành chính trong sổ tay này, người dân cần chuẩn bị những giấy tờ gì và thực hiện mấy bước để làm thủ tục [{tt}]? Nêu rõ trích dẫn nguồn." },
+        { id: 8, g: 2, gName: "Nhóm 2: NotebookLM", title: "8. Tạo 10 câu hỏi ôn tập từ kho văn bản", vars: [], tpl: "Dựa trên toàn bộ nguồn tài liệu đã nạp trong sổ tay này, hãy biên soạn 10 câu hỏi và đáp án chuẩn xác về nhiệm vụ của Tổ Công nghệ số cộng đồng để tập huấn cho thành viên mới." },
+        { id: 9, g: 3, gName: "Nhóm 3: Tuyên truyền dân", title: "9. Soạn bài phát thanh loa truyền thanh xã/ấp", vars: [], tpl: "Hãy viết một bài tuyên truyền ngắn (khoảng 300 chữ) để phát trên hệ thống loa truyền thanh xã tại tỉnh Cà Mau về lợi ích của việc sử dụng Sổ sức khỏe điện tử trên ứng dụng VNeID khi đi khám bảo hiểm y tế. Giọng văn gần gũi, dễ nghe, ngôn ngữ phổ thông dễ hiểu với bà con nông thôn." },
+        { id: 10, g: 3, gName: "Nhóm 3: Tuyên truyền dân", title: "10. Tin nhắn thông báo gửi nhóm Zalo ấp", vars: [{ k: "ap", l: "Tên ấp", p: "Ấp 2" }, { k: "lich", l: "Thời gian & Địa điểm", p: "Sáng Chủ nhật tuần này tại Nhà văn hóa ấp" }], tpl: "Viết một tin nhắn ngắn gọn, thu hút để đăng lên nhóm Zalo của ấp [{ap}], thông báo lịch Tổ Công nghệ số cộng đồng trực hỗ trợ bà con cài đặt VNeID và đăng ký chữ ký số miễn phí vào [{lich}]. Sử dụng các biểu tượng phù hợp để bà con dễ đọc trên điện thoại." },
+        { id: 11, g: 3, gName: "Nhóm 3: Tuyên truyền dân", title: "11. Giải thích thủ tục thành ngôn ngữ bình dân", vars: [{ k: "tt", l: "Tên thủ tục", p: "Đăng ký khai sinh trực tuyến" }, { k: "qt", l: "Nội dung quy trình", p: "Dán quy trình vào đây..." }], tpl: "Hãy chuyển quy trình thực hiện thủ tục [{tt}] dưới đây thành 4 bước hướng dẫn cực kỳ đơn giản, dễ hiểu để thành viên Tổ Công nghệ số giải thích cho người lớn tuổi nắm bắt ngay: [{qt}]." },
+        { id: 12, g: 3, gName: "Nhóm 3: Tuyên truyền dân", title: "12. Kịch bản tiểu phẩm 60s cảnh báo lừa đảo", vars: [], tpl: "Viết kịch bản một video ngắn 60 giây cảnh báo bà con Cà Mau chiêu trò giả danh Công an gọi video yêu cầu cập nhật VNeID để chiếm đoạt tiền. Gồm 2 nhân vật: Bác Tư (người dân) và Chú Ba (Tổ trưởng Tổ công nghệ số). Lời thoại tự nhiên, mang nét sinh hoạt miền Tây Nam Bộ, dễ nhớ." },
+        { id: 13, g: 3, gName: "Nhóm 3: Tuyên truyền dân", title: "13. Bộ 5 câu hỏi – đáp nhanh về mã QR chợ", vars: [], tpl: "Hãy liệt kê 5 thắc mắc phổ biến nhất của tiểu thương chợ truyền thống khi sử dụng mã QR chuyển khoản (như sợ mất phí, sợ bị hack tài khoản, người già không rành công nghệ...) và viết câu trả lời ngắn gọn, trấn an, dễ hiểu cho từng câu." },
+        { id: 14, g: 4, gName: "Nhóm 4: Canva & Tình huống", title: "14. Nội dung chữ cho Tờ rơi / Poster A4", vars: [], tpl: "Hãy viết nội dung ngắn gọn để thiết kế một tờ rơi khổ A4 hướng dẫn người dân '5 BƯỚC NỘP HỒ SƠ DỊCH VỤ CÔNG TRỰC TUYẾN TẠI NHÀ'. Yêu cầu: Tiêu đề chính thật nổi bật, mỗi bước chỉ gói gọn trong 1 câu ngắn dưới 15 từ, kèm 1 câu khẩu hiệu ở cuối trang." },
+        { id: 15, g: 4, gName: "Nhóm 4: Canva & Tình huống", title: "15. Ý tưởng ảnh Facebook 'Bình dân học vụ số'", vars: [], tpl: "Tôi muốn dùng Canva để làm một bức ảnh đăng Facebook xã tuyên truyền về Phong trào 'Bình dân học vụ số' tại Cà Mau. Hãy gợi ý cho tôi: (1) Tiêu đề chính trên ảnh; (2) 3 ý phụ ngắn gọn; (3) Gợi ý màu sắc và hình ảnh minh họa phù hợp." },
+        { id: 16, g: 4, gName: "Nhóm 4: Canva & Tình huống", title: "16. Xử lý tình huống người dân ngại dùng điện thoại", vars: [], tpl: "Khi đi vận động tại hộ gia đình, người dân nói: 'Tôi không biết chữ / mắt kém, ra xã nộp giấy cho lẹ chứ bấm điện thoại rắc rối quá'. Hãy gợi ý cho thành viên Tổ Công nghệ số 3 cách trả lời khéo léo, thấu cảm và phương án hỗ trợ thực tế phù hợp nhất." },
+        { id: 17, g: 4, gName: "Nhóm 4: Canva & Tình huống", title: "17. Tạo 5 câu hỏi trắc nghiệm đố vui sinh hoạt Tổ", vars: [], tpl: "Hãy tạo 5 câu hỏi trắc nghiệm (mỗi câu 4 đáp án A, B, C, D và có đáp án đúng ở cuối) về kiến thức cơ bản sử dụng VNeID mức độ 2 và phòng chống lừa đảo trực tuyến để tổ chức đố vui có thưởng trong buổi sinh hoạt Tổ Công nghệ số cộng đồng." },
+        { id: 18, g: 4, gName: "Nhóm 4: Canva & Tình huống", title: "18. Lập kế hoạch 7 ngày ra quân tại ấp", vars: [{ k: "ap", l: "Tên ấp", p: "Ấp 3" }], tpl: "Hãy lập một bảng kế hoạch chi tiết trong 7 ngày ra quân 'Đi từng ngõ, gõ từng nhà, hướng dẫn từng người dân' của Tổ Công nghệ số cộng đồng ấp [{ap}]. Bảng gồm các cột: Ngày thực hiện, Khu vực/Tuyến dân cư, Nội dung hỗ trợ trọng tâm, Thành viên phụ trách, Chỉ tiêu dự kiến." }
+      ];
+
+      const QUIZ_10 = [
+        { q: "Câu 1: Khi hướng dẫn người dân xem giấy phép lái xe trên VNeID, thao tác nào đúng nguyên tắc?", opts: ["Hỏi Passcode của dân để bấm giúp.", "Để chính chủ tự nhập mật khẩu và Passcode 6 số.", "Chụp màn hình GPLX gửi vào nhóm Zalo lưu lại."], ans: 1, exp: "Chính chủ phải tự nhập mật khẩu và Passcode; không chụp giấy tờ cá nhân gửi lên nhóm chat." },
+        { q: "Câu 2: Dữ liệu nào KHÔNG ĐƯỢC đưa lên ChatGPT hoặc Google Gemini công cộng?", opts: ["Văn bản kế hoạch tuyên truyền công khai.", "Số liệu tổng hợp giả lập để tập huấn.", "File Excel chứa CCCD, SĐT của dân hoặc văn bản mật."], ans: 2, exp: "Theo Quy tắc 3 KHÔNG, tuyệt đối không đưa thông tin cá nhân công dân hay tài liệu mật lên AI công cộng." },
+        { q: "Câu 3: Điểm mạnh nổi bật nhất của công cụ Google NotebookLM là gì?", opts: ["Chỉ trả lời dựa trên nguồn tài liệu đã nạp và gắn số trích dẫn về đoạn gốc.", "Chỉnh sửa video 45 giây có nhạc nền.", "Tự động ký số văn bản trên iOffice."], ans: 0, exp: "NotebookLM là sổ tay nghiên cứu có trích dẫn trực tiếp về tài liệu nguồn." },
+        { q: "Câu 4: Khi dùng Google Gemini trích chữ từ ảnh chụp thông báo giấy, cần thêm ràng buộc nào?", opts: ["Tự đoán những chữ bị mờ cho đủ câu.", "Đánh dấu [KHÔNG ĐỌC RÕ] ở phần mờ, không tự đoán.", "Không cần đối chiếu lại với ảnh gốc."], ans: 1, exp: "Luôn yêu cầu AI đánh dấu [KHÔNG ĐỌC RÕ] tại vị trí mờ để cán bộ đối chiếu lại ảnh gốc." },
+        { q: "Câu 5: Công thức viết câu lệnh AI chuẩn gồm 5 thành phần nào?", opts: ["Vai trò – Nhiệm vụ – Dữ liệu – Định dạng/Văn phong – Ràng buộc bổ sung.", "Chào hỏi – Khen ngợi – Đặt câu hỏi – Cảm ơn – Tạm biệt.", "Tên phần mềm – Mật khẩu – Số CCCD – Địa chỉ – Chữ ký."], ans: 0, exp: "Công thức 5 thành phần giúp AI hiểu đúng bối cảnh và không tự bịa số liệu." },
+        { q: "Câu 6: Khi cộng số liệu 3 ấp (Ấp A: 30 hộ, 12 lượt; Ấp B: 25 hộ, 10 lượt; Ấp C: 45 hộ, 18 lượt), cách hiểu nào đúng?", opts: ["Tổng là 140 người.", "Tổng 100 hộ tuyên truyền và 40 lượt hỗ trợ; không gọi 40 lượt là 40 người duy nhất nếu chưa loại trùng.", "AI tính sao thì dùng nguyên như vậy không cần cộng lại."], ans: 1, exp: "Chỉ cộng các cột cùng đơn vị và phân biệt rõ 'lượt hỗ trợ' với 'số người duy nhất'." },
+        { q: "Câu 7: Khi thiết kế Poster A4 có mã QR trên Canva AI, yêu cầu nào bắt buộc?", opts: ["Đặt mã QR trên nền tối nhiều hoa văn.", "Đặt mã QR trên nền sáng tương phản, kèm tên địa chỉ chữ và quét thử trên thiết bị khác.", "Tự gắn logo cơ quan nhà nước khi chưa xin phép."], ans: 1, exp: "Mã QR phải đặt trên nền sáng tương phản, có địa chỉ chữ đi kèm và được quét kiểm tra trước khi in." },
+        { q: "Câu 8: Trong CapCut, khi tạo video 45 giây tuyên truyền thanh toán QR an toàn, cần lưu ý gì?", opts: ["Quay trực tiếp màn hình tài khoản ngân hàng thật của mình.", "Không quay màn hình ngân hàng thật, giảm nhạc nền nhỏ để lời đọc và phụ đề rõ ràng.", "Dùng giọng giả mạo lãnh đạo để tăng uy tín."], ans: 1, exp: "Không lộ thông tin ngân hàng thật, không giả mạo giọng cán bộ và đảm bảo âm thanh/phụ đề rõ nét." },
+        { q: "Câu 9: Khi bà con nhận tin nhắn lạ chứa đường dẫn tải tệp .APK cập nhật VNeID, cần làm gì?", opts: ["Tải về cài ngay để nhận hỗ trợ.", "Không bấm link, không cài tệp .APK; chỉ tải ứng dụng từ kho chính thức.", "Chuyển tiếp link đó cho cả xóm cùng cài."], ans: 1, exp: "Tệp .APK từ nguồn lạ thường chứa mã độc chiếm quyền điều khiển điện thoại." },
+        { q: "Câu 10: Nếu nghi ngờ điện thoại đã bị kẻ gian điều khiển từ xa và đang chuyển tiền, bước đầu tiên cần làm là gì?", opts: ["Tiếp tục nói chuyện với đối tượng để xin lại tiền.", "Ngắt kết nối mạng (Wi-Fi/4G) ngay lập tức và dùng thiết bị an toàn khác gọi hotline ngân hàng.", "Tìm dịch vụ 'lấy lại tiền bị lừa' trên mạng xã hội."], ans: 1, exp: "Ngắt mạng ngay để cắt quyền điều khiển từ xa, sau đó dùng máy sạch gọi ngân hàng khóa tài khoản và trình báo Công an." }
+      ];
+
+      const RUBRIC_6 = [
+        "Tìm tiện ích VNeID và giữ bí mật mã xác thực",
+        "Tra cứu đúng thủ tục và theo dõi hồ sơ",
+        "Soạn câu lệnh AI có dữ liệu và ràng buộc",
+        "Kiểm tra văn bản, số liệu, trích dẫn",
+        "Tạo poster, QR và video",
+        "Nhận diện lừa đảo và xử lý an toàn"
+      ];
+
+      // =======================================================================
+      // 2. STATE & STORAGE
+      // =======================================================================
+      let appState = { checks: {}, rubric: {}, font: 'normal' };
+
+      function loadAppState() {
+        try {
+          const raw = localStorage.getItem('camau_ai_orange_2026');
+          if (raw) appState = Object.assign(appState, JSON.parse(raw));
+        } catch (e) {}
+      }
+
+      function saveAppState() {
+        try {
+          localStorage.setItem('camau_ai_orange_2026', JSON.stringify(appState));
+        } catch (e) {}
+        refreshProgress();
+      }
+
+      function refreshProgress() {
+        const allChecks = document.querySelectorAll('.progress-check');
+        const checked = document.querySelectorAll('.progress-check:checked');
+        const total = allChecks.length + RUBRIC_6.length;
+        const done = checked.length + Object.keys(appState.rubric).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const txt = document.getElementById('globalProgressText');
+        const bar = document.getElementById('globalProgressBar');
+        if (txt) txt.textContent = pct + '%';
+        if (bar) bar.style.width = pct + '%';
+      }
+
+      // =======================================================================
+      // 3. ZERO-LAG TAB & SUB-TAB CONTROLLERS (PURE CSS CLASS TOGGLE)
+      // =======================================================================
+      function activateMainTab(tabId) {
+        const targetPanel = document.getElementById('panel-' + tabId);
+        if (!targetPanel) return;
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        targetPanel.classList.add('active');
+
+        document.querySelectorAll('.main-tab-btn').forEach(btn => {
+          const isMatch = btn.getAttribute('data-tab') === tabId;
+          if (isMatch) {
+            btn.className = "main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-600 text-white shadow-sm";
+          } else {
+            btn.className = "main-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-orange-50/80 text-slate-700 hover:bg-orange-100 border border-orange-200/70";
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function activateSubTab(group, subId) {
+        const targetPanel = document.getElementById('subpanel-' + subId);
+        if (!targetPanel) return;
+
+        document.querySelectorAll('.subpanel-' + group).forEach(p => p.classList.remove('active'));
+        targetPanel.classList.add('active');
+
+        document.querySelectorAll('.subtab-btn-' + group).forEach(btn => {
+          const isMatch = btn.getAttribute('data-subtab') === subId;
+          if (isMatch) {
+            btn.className = `subtab-btn-${group} flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-600 text-white shadow-sm flex items-center justify-center gap-2`;
+          } else {
+            btn.className = `subtab-btn-${group} flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition bg-orange-50 text-slate-700 hover:bg-orange-100 flex items-center justify-center gap-2`;
+          }
+        });
+      }
+
+      // =======================================================================
+      // 4. UTILITIES (TOAST, CLIPBOARD, FONT SIZE)
+      // =======================================================================
+      let toastTimeout = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const txt = document.getElementById('toastText');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove('hidden');
+        el.classList.add('toast-show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.classList.remove('toast-show');
+          el.classList.add('hidden');
+        }, 2600);
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast("Đã sao chép câu lệnh! Hãy dán vào công cụ AI.");
+        } catch (e) {
+          showToast("Vui lòng bôi đen và nhấn Ctrl+C để sao chép.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function applyFontSize(size) {
+        const html = document.documentElement;
+        html.classList.remove('font-lg', 'font-xl');
+        if (size === 'lg') html.classList.add('font-lg');
+        if (size === 'xl') html.classList.add('font-xl');
+
+        document.querySelectorAll('.font-btn').forEach(b => {
+          if (b.getAttribute('data-size') === size) {
+            b.className = "font-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-orange-600 text-white transition";
+          } else {
+            b.className = "font-btn px-2.5 py-1 text-xs font-bold rounded-lg text-slate-700 hover:bg-orange-100 transition";
+          }
+        });
+        appState.font = size;
+        saveAppState();
+      }
+
+      // =======================================================================
+      // 5. DYNAMIC RENDERERS (SANDBOX, 18 PROMPTS, QUIZ, RUBRIC)
+      // =======================================================================
+      function updateSandbox() {
+        const r = document.getElementById('sbRole')?.value || '';
+        const t = document.getElementById('sbTask')?.value || '';
+        const f = document.getElementById('sbFormat')?.value || '';
+        const d = document.getElementById('sbData')?.value || '';
+        const c = document.getElementById('sbConstraint')?.value || '';
+        const out = document.getElementById('sbOutput');
+        if (out) {
+          out.textContent = `${r} ${t} Dữ liệu cung cấp: ${d} ${f} ${c}`;
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function compilePrompt18(id) {
+        const item = PROMPTS_18.find(p => p.id === id);
+        if (!item) return '';
+        let res = item.tpl;
+        item.vars.forEach(v => {
+          const inp = document.querySelector(`input[data-p18="${id}"][data-vk="${v.k}"]`);
+          const val = (inp && inp.value.trim()) ? inp.value.trim() : v.p.replace('...', '');
+          res = res.replace(`[{${v.k}}]`, `[${val}]`);
+        });
+        return res;
+      }
+
+      function renderPrompts18(group = 'all') {
+        const box = document.getElementById('promptsContainer');
+        if (!box) return;
+        const list = group === 'all' ? PROMPTS_18 : PROMPTS_18.filter(p => String(p.g) === String(group));
+        box.innerHTML = list.map(p => {
+          const varsHtml = p.vars.length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-orange-50/50 p-3 rounded-2xl border border-orange-200/80">
+              ${p.vars.map(v => `
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">${v.l}:</label>
+                  <input type="text" data-p18="${p.id}" data-vk="${v.k}" placeholder="${v.p}" class="p18-var w-full px-3 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white focus:border-orange-500 focus:outline-none">
+                </div>
+              `).join('')}
+            </div>
+          ` : '';
+
+          return `
+            <div class="bg-white rounded-3xl p-5 border border-orange-200/80 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold text-orange-600 uppercase">${p.gName}</span>
+                  <h4 class="text-base font-extrabold text-slate-900">${p.title}</h4>
+                </div>
+                <button type="button" data-action="copy-p18" data-id="${p.id}" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép câu lệnh
+                </button>
+              </div>
+              ${varsHtml}
+              <div id="p18-text-${p.id}" class="p-3.5 rounded-2xl bg-orange-50/80 border-l-4 border-orange-600 text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">“${escapeHtml(p.tpl)}”</div>
+            </div>
+          `;
+        }).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderQuiz10() {
+        const box = document.getElementById('quizList');
+        if (!box) return;
+        box.innerHTML = QUIZ_10.map((item, i) => `
+          <div class="bg-white rounded-3xl p-5 border border-orange-200/80 shadow-sm space-y-2.5">
+            <div class="font-extrabold text-slate-900 text-sm sm:text-base">${item.q}</div>
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              ${item.opts.map((opt, oi) => `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-orange-50/40 border border-orange-100 hover:border-orange-400 cursor-pointer transition">
+                  <input type="radio" name="qz_${i}" value="${oi}" class="mt-1 accent-orange-600">
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div id="qz-exp-${i}" class="hidden p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
+          </div>
+        `).join('');
+      }
+
+      function renderRubric() {
+        const tbody = document.getElementById('rubricBody');
+        if (!tbody) return;
+        const levels = ['Chưa làm', 'Có hỗ trợ', 'Tự làm'];
+        tbody.innerHTML = RUBRIC_6.map((label, idx) => `
+          <tr class="${idx % 2 === 1 ? 'bg-orange-50/30' : ''}">
+            <td class="py-2.5 px-3 font-medium text-slate-800">${label}</td>
+            ${levels.map(lvl => `
+              <td class="py-2.5 px-2 text-center">
+                <input type="radio" name="rb_${idx}" value="${lvl}" data-rb-idx="${idx}" class="rb-radio w-4 h-4 accent-orange-600 cursor-pointer" ${appState.rubric[idx] === lvl ? 'checked' : ''}>
+              </td>
+            `).join('')}
+          </tr>
+        `).join('');
+      }
+
+      // =======================================================================
+      // 6. GLOBAL EVENT DELEGATION (ZERO LAG, NO INLINE HANDLERS)
+      // =======================================================================
+      document.addEventListener('click', function(e) {
+        // 1. Main Tab Navigation
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          e.preventDefault();
+          activateMainTab(tabBtn.getAttribute('data-tab'));
+          return;
+        }
+
+        // 2. Sub-Tab Navigation (Lesson 2 & Lesson 3)
+        const subBtn = e.target.closest('[data-subtab]');
+        if (subBtn) {
+          e.preventDefault();
+          activateSubTab(subBtn.getAttribute('data-subtab-group'), subBtn.getAttribute('data-subtab'));
+          return;
+        }
+
+        // 3. Action Buttons
+        const actBtn = e.target.closest('[data-action]');
+        if (!actBtn) return;
+        const action = actBtn.getAttribute('data-action');
+
+        if (action === 'font') {
+          applyFontSize(actBtn.getAttribute('data-size'));
+        } else if (action === 'copy-target') {
+          const targetEl = document.getElementById(actBtn.getAttribute('data-target'));
+          if (targetEl) copyText(targetEl.textContent.trim());
+        } else if (action === 'copy-p18') {
+          const id = parseInt(actBtn.getAttribute('data-id'), 10);
+          copyText(compilePrompt18(id));
+        } else if (action === 'toggle-box') {
+          const box = document.getElementById(actBtn.getAttribute('data-target'));
+          if (box) box.classList.toggle('hidden');
+        } else if (action === 'dvc-sim') {
+          const step = actBtn.getAttribute('data-step');
+          const info = DVC_STEPS[step];
+          if (info) {
+            document.querySelectorAll('.dvc-step-btn').forEach(b => {
+              b.className = b.getAttribute('data-step') === step
+                ? "dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition"
+                : "dvc-step-btn py-2 rounded-xl text-xs font-extrabold bg-orange-50 text-slate-700 border border-orange-200 hover:bg-orange-100 transition";
+            });
+            document.getElementById('dvcSimBody').innerHTML = `
+              <div class="font-extrabold text-orange-700 text-base">${info.title}</div>
+              <p class="text-slate-700 text-xs sm:text-sm">${info.desc}</p>
+              <div class="p-3 rounded-xl bg-white border border-orange-200 flex items-center justify-between gap-2">
+                <div class="text-xs text-slate-600">${info.note}</div>
+                <span class="shrink-0 px-3 py-1.5 rounded-lg bg-orange-600 text-white text-xs font-bold">${info.badge}</span>
+              </div>
+            `;
+          }
+        } else if (action === 'scenario') {
+          const sc = actBtn.getAttribute('data-sc');
+          const ok = actBtn.getAttribute('data-ok') === '1';
+          const msgBox = document.getElementById('sc-msg-' + sc);
+          if (msgBox) {
+            msgBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+            if (ok) {
+              msgBox.classList.add('bg-emerald-100', 'text-emerald-900');
+              msgBox.textContent = "✓ Chính xác! Xử lý an toàn, đúng nguyên tắc bảo mật.";
+            } else {
+              msgBox.classList.add('bg-red-100', 'text-red-900');
+              msgBox.textContent = "✕ Nguy hiểm! Tuyệt đối không làm theo cách này.";
+            }
+          }
+        } else if (action === 'filter-prompts') {
+          const grp = actBtn.getAttribute('data-group');
+          document.querySelectorAll('.pf-btn').forEach(b => {
+            b.className = b.getAttribute('data-group') === grp
+              ? "pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-orange-600 text-white shadow-sm"
+              : "pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-orange-200 text-slate-700 hover:bg-orange-50";
+          });
+          renderPrompts18(grp);
+        } else if (action === 'grade-quiz') {
+          let score = 0;
+          QUIZ_10.forEach((item, idx) => {
+            const picked = document.querySelector(`input[name="qz_${idx}"]:checked`);
+            const exp = document.getElementById(`qz-exp-${idx}`);
+            exp.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-950', 'bg-red-100', 'text-red-950');
+            if (picked && parseInt(picked.value, 10) === item.ans) {
+              score++;
+              exp.classList.add('bg-emerald-100', 'text-emerald-950');
+              exp.textContent = "✓ Đúng! " + item.exp;
+            } else {
+              exp.classList.add('bg-red-100', 'text-red-950');
+              exp.textContent = "✕ Chưa đúng. " + item.exp;
+            }
+          });
+          const badge = document.getElementById('quizScoreText');
+          badge.classList.remove('hidden');
+          badge.textContent = `Điểm số: ${score}/10 câu đúng`;
+          showToast(`Bạn đạt ${score}/10 điểm bài trắc nghiệm!`);
+        } else if (action === 'reset-quiz') {
+          renderQuiz10();
+          document.getElementById('quizScoreText').classList.add('hidden');
+        } else if (action === 'reset-progress') {
+          appState = { checks: {}, rubric: {}, font: appState.font };
+          document.querySelectorAll('.progress-check').forEach(c => c.checked = false);
+          renderRubric();
+          saveAppState();
+          showToast("Đã đặt lại tiến độ học tập.");
+        }
+      });
+
+      // Input & Change Delegation
+      document.addEventListener('input', function(e) {
+        if (e.target.classList.contains('sb-input')) {
+          updateSandbox();
+        } else if (e.target.classList.contains('p18-var')) {
+          const id = parseInt(e.target.getAttribute('data-p18'), 10);
+          const box = document.getElementById(`p18-text-${id}`);
+          if (box) box.textContent = `“${compilePrompt18(id)}”`;
+        } else if (e.target.classList.contains('calc-inp')) {
+          const sum = (key) => Array.from(document.querySelectorAll(`.calc-inp[data-calc="${key}"]`))
+            .reduce((acc, el) => acc + (parseInt(el.value, 10) || 0), 0);
+          document.getElementById('totHo').textContent = sum('ho');
+          document.getElementById('totLuot').textContent = sum('luot');
+          document.getElementById('totHoso').textContent = sum('hoso');
+        }
+      });
+
+      document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('progress-check')) {
+          appState.checks[e.target.id] = e.target.checked;
+          saveAppState();
+        } else if (e.target.classList.contains('rb-radio')) {
+          const idx = e.target.getAttribute('data-rb-idx');
+          appState.rubric[idx] = e.target.value;
+          saveAppState();
+        } else if (e.target.classList.contains('sb-input')) {
+          updateSandbox();
+        }
+      });
+
+      // =======================================================================
+      // 7. BOOT APPLICATION
+      // =======================================================================
+      window.addEventListener('DOMContentLoaded', function() {
+        loadAppState();
+        applyFontSize(appState.font || 'normal');
+        document.querySelectorAll('.progress-check').forEach(cb => {
+          if (appState.checks[cb.id]) cb.checked = true;
+        });
+        updateSandbox();
+        renderPrompts18('all');
+        renderQuiz10();
+        renderRubric();
+        refreshProgress();
+        if (window.lucide) lucide.createIcons();
+      });
+    })();
+  </script>
+</body>
+</html>
